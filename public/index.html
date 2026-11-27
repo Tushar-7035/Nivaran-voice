@@ -3,197 +3,699 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nivaran – boliye, shikayat darj kijiye</title>
+<meta name="theme-color" content="#1B3D8F">
+<meta name="description" content="Apni shikayat boliye – Nivaran darj karega">
+<title>Nivaran – Apni Awaaz, Apna Haq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0F1E4D;--indigo:#1F3A8A;--saffron:#F28C28;--paper:#F3F5FA;--line:#D9DFEE;--ok:#1B7F4B;--no:#B3261E;--muted:#4A5578}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.5}
-header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}
-header b{font-size:22px;letter-spacing:-.5px}
-nav{margin-left:auto;display:flex;gap:6px}
-nav button{border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
-nav button[aria-selected=true]{background:var(--indigo);color:#fff}
-main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
-#talk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
-#mic{width:168px;height:168px;border-radius:50%;border:0;background:var(--indigo);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px #fff,0 0 0 12px var(--line)}
-#mic:disabled{cursor:default;opacity:.85}
-body[data-state=listening] #mic{background:var(--saffron);animation:pulse 1.2s ease-in-out infinite}
-body[data-state=speaking] #mic{background:var(--ink)}
-@keyframes pulse{50%{box-shadow:0 0 0 18px #fff,0 0 0 20px var(--saffron)}}
-@media (prefers-reduced-motion:reduce){body[data-state=listening] #mic{animation:none}}
-#mic:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
-#state{font-weight:700;color:var(--indigo);min-height:1.5em}
-#said{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3;min-height:2.6em;max-width:560px}
-#heard{color:var(--muted);min-height:1.5em;font-style:italic}
+:root {
+  --navy:    #1B3D8F;
+  --navy-dk: #122C6A;
+  --saffron: #FF8C00;
+  --green:   #138808;
+  --red:     #C0392B;
+  --paper:   #F4F7FF;
+  --white:   #FFFFFF;
+  --muted:   #64748B;
+  --border:  #E2E8F0;
+  --shadow:  0 2px 12px rgba(27,61,143,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:#1A2340;font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.55;min-height:100dvh}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;padding:0 16px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.25);min-height:56px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo b{font-size:19px;letter-spacing:-.3px}
+.logo small{font-size:11px;color:rgba(255,255,255,.6);display:block;margin-top:-3px}
+#ai-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+#ai-badge.on{background:rgba(19,136,8,.35);border-color:rgba(19,136,8,.5);color:#8EF07E}
+nav{margin-left:auto;display:flex;gap:3px}
+nav button{border:0;background:none;color:rgba(255,255,255,.65);font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+nav button[aria-selected=true]{background:rgba(255,255,255,.18);color:#fff}
+
+/* ── Layout ── */
+main{max-width:740px;margin:0 auto;padding:28px 16px 80px}
+
+/* ── TALK TAB ── */
+#talk{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+
+/* Mic button */
+.mic-wrap{position:relative;padding-bottom:36px}
+#mic{width:156px;height:156px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(27,61,143,.12),0 0 0 20px rgba(27,61,143,.06);transition:background .3s,transform .15s;position:relative}
+#mic:hover:not(:disabled){transform:scale(1.04)}
+#mic:disabled{opacity:.7;cursor:default}
+body[data-state=listening] #mic{background:var(--saffron);animation:pulse 1.3s ease-in-out infinite}
+body[data-state=speaking]  #mic{background:var(--navy-dk)}
+body[data-state=processing] #mic{background:#6C47D0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(255,140,0,.2),0 0 0 20px rgba(255,140,0,.08)}50%{box-shadow:0 0 0 20px rgba(255,140,0,.2),0 0 0 36px rgba(255,140,0,.06)}}
+@media(prefers-reduced-motion:reduce){body[data-state=listening] #mic{animation:none}}
+
+/* Wave bars (visible only while listening) */
+.waves{display:none;align-items:flex-end;gap:4px;height:28px;position:absolute;bottom:-34px;left:50%;transform:translateX(-50%)}
+body[data-state=listening] .waves{display:flex}
+.waves span{width:4px;border-radius:3px;background:var(--saffron);animation:wave 1s ease-in-out infinite}
+.waves span:nth-child(1){height:8px}
+.waves span:nth-child(2){height:14px;animation-delay:.12s}
+.waves span:nth-child(3){height:20px;animation-delay:.24s}
+.waves span:nth-child(4){height:14px;animation-delay:.36s}
+.waves span:nth-child(5){height:8px;animation-delay:.48s}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+/* Text blocks */
+#state-label{font-weight:700;color:var(--navy);font-size:15px;min-height:1.4em;letter-spacing:.01em}
+#said{font-size:clamp(18px,4.5vw,26px);font-weight:700;line-height:1.35;min-height:2.5em;max-width:540px}
+#heard{color:var(--muted);font-style:italic;min-height:1.4em;font-size:14px}
+
+/* Parse preview chips */
+#parse-preview{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 20px;max-width:500px;width:100%}
+.chip{background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
+
+/* Confirm */
 #confirm{display:flex;gap:12px}
-#confirm button{font:inherit;font-weight:700;font-size:20px;padding:14px 36px;border:0;border-radius:14px;color:#fff;cursor:pointer}
-#yes{background:var(--ok)}#no{background:var(--no)}
-#typed-form{display:flex;gap:8px;width:100%;max-width:460px}
-#typed{flex:1;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
-#typed-form button{font:inherit;font-weight:600;padding:12px 18px;border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:12px;cursor:pointer}
-#warn{background:#FFF3E0;border:1px solid var(--saffron);padding:10px 14px;border-radius:12px;max-width:520px}
-#result{background:#fff;border:2px solid var(--ok);border-radius:18px;padding:18px 28px}
-#result small{color:var(--muted)}
-#result strong{display:block;font-size:clamp(40px,9vw,60px);letter-spacing:4px;color:var(--ok)}
-.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
-th{color:var(--muted);font-weight:600;font-size:14px}
-tr:last-child td{border-bottom:0}
-.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:600;font-size:14px}
-.submitted{background:#E5EAF8;color:var(--indigo)}.review{background:#FFF0DB;color:#8A4B00}.resolved{background:#DDF3E6;color:var(--ok)}
-td button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+#yes,#no{font:inherit;font-weight:700;font-size:17px;padding:13px 38px;border:0;border-radius:14px;color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
+#yes{background:var(--green)} #yes:hover{transform:scale(1.04);box-shadow:0 4px 16px rgba(19,136,8,.3)}
+#no {background:var(--red)}   #no:hover {transform:scale(1.04);box-shadow:0 4px 16px rgba(192,57,43,.3)}
+
+/* Photo */
+#photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#photo-label{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px dashed var(--border);border-radius:12px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--muted);transition:border-color .2s,color .2s}
+#photo-label:hover{border-color:var(--navy);color:var(--navy)}
+#photo-file{display:none}
+#photo-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;display:none;border:2px solid var(--border)}
+
+/* Text fallback */
+#typed-form{display:flex;gap:8px;width:100%;max-width:440px}
+#typed{flex:1;font:inherit;font-size:14px;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff}
+#typed:focus{outline:2px solid var(--navy);border-color:transparent}
+#typed-form button{font:inherit;font-size:14px;font-weight:600;padding:11px 18px;border:0;background:var(--navy);color:#fff;border-radius:12px;cursor:pointer;transition:background .2s}
+#typed-form button:hover{background:var(--navy-dk)}
+
+/* Warning */
+#warn{background:#FFF8E1;border:1px solid #FFD600;padding:10px 14px;border-radius:12px;max-width:500px;font-size:13px;text-align:left}
+
+/* Success result */
+#result{background:#fff;border:2px solid var(--green);border-radius:20px;padding:22px 32px;text-align:center;max-width:380px;box-shadow:var(--shadow)}
+#result .ref-label{font-size:13px;color:var(--muted)}
+#result .ref-num{font-size:clamp(34px,9vw,54px);font-weight:700;letter-spacing:5px;color:var(--green);display:block;line-height:1.1;margin:6px 0}
+#result .ref-dept{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ── LIST TAB ── */
+#list-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+#list-filters select{font:inherit;font-size:13px;padding:7px 12px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;color:#1A2340}
+#sort-btn{font:inherit;font-size:13px;font-weight:600;padding:7px 15px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;color:var(--muted);transition:all .2s}
+#sort-btn.on{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 20px rgba(27,61,143,.14)}
+.card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.cat-icon{font-size:28px;flex-shrink:0;line-height:1;margin-top:2px}
+.card-meta{flex:1;min-width:0}
+.card-meta strong{font-size:15px;display:block}
+.card-id{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+.card-loc{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-loc span{margin-right:8px}
+.card-text{font-size:14px;color:#2A3B6B;margin:6px 0 10px;line-height:1.45}
+.card-photo{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vote-btn{display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;padding:5px 13px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;transition:all .2s;color:var(--muted)}
+.vote-btn:hover{border-color:var(--saffron);color:var(--saffron)}
+.vote-btn.voted{background:#FFF3D6;border-color:var(--saffron);color:#8A5000}
+.dept-badge{font-size:11px;color:#6C47D0;background:#F3EFFF;border-radius:999px;padding:3px 10px;font-weight:600}
+.adv-btn{margin-left:auto;font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted);transition:all .2s}
+.adv-btn:hover{border-color:var(--navy);color:var(--navy)}
+
+/* Status pills */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.submitted{background:#EEF2FF;color:#3B55C5}
+.review   {background:#FFF3D6;color:#8A5000}
+.resolved {background:#ECFDF5;color:var(--green)}
+
+/* ── DASHBOARD TAB ── */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat-card{background:#fff;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
+.stat-num{font-size:36px;font-weight:700;color:var(--navy);line-height:1}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:5px;font-weight:600}
+.chart-card{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.chart-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.bar-lbl{width:110px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.bar-track{flex:1;background:var(--paper);border-radius:999px;height:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--navy);transition:width .7s ease}
+.bar-n{width:28px;text-align:right;color:var(--muted);flex-shrink:0;font-weight:700;font-size:12px}
+
+/* Empty state */
+#no-items{text-align:center;color:var(--muted);padding:48px 20px;font-size:15px}
+
+/* Misc */
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
 [hidden]{display:none!important}
+@media(max-width:480px){
+  nav button{padding:6px 9px;font-size:11px}
+  #yes,#no{padding:11px 24px;font-size:15px}
+  .stat-num{font-size:26px}
+  .stat-lbl{font-size:10px}
+  header{gap:7px}
+  .logo small{display:none}
+}
 </style>
 </head>
 <body data-state="idle">
+
 <header>
-<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect x="10" y="10" width="140" height="120" rx="38" fill="#1F3A8A"/><path d="M38 124 L38 152 L74 126 Z" fill="#1F3A8A"/><rect x="34" y="62" width="11" height="34" rx="5.5" fill="#fff"/><rect x="54" y="46" width="11" height="66" rx="5.5" fill="#fff"/><rect x="74" y="58" width="11" height="42" rx="5.5" fill="#fff"/><path d="M96 80 L110 94 L134 62" fill="none" stroke="#F28C28" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<b>Nivaran</b>
-<nav role="tablist">
-<button role="tab" id="tab-talk" aria-selected="true">Bolein</button>
-<button role="tab" id="tab-list" aria-selected="false">Shikayatein</button>
-</nav>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 160 160" aria-hidden="true">
+      <rect x="10" y="10" width="140" height="120" rx="38" fill="rgba(255,255,255,.18)"/>
+      <rect x="34" y="62" width="11" height="34" rx="5.5" fill="#fff"/>
+      <rect x="54" y="46" width="11" height="66" rx="5.5" fill="#fff"/>
+      <rect x="74" y="58" width="11" height="42" rx="5.5" fill="#fff"/>
+      <path d="M96 80 L110 94 L134 62" fill="none" stroke="#FF8C00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <b>Nivaran</b>
+      <small>Apni Awaaz, Apna Haq</small>
+    </div>
+  </div>
+  <span id="ai-badge">🤖 Basic</span>
+  <nav role="tablist">
+    <button role="tab" id="tab-talk" aria-selected="true">🎤 Bolein</button>
+    <button role="tab" id="tab-list" aria-selected="false">📋 Shikayatein</button>
+    <button role="tab" id="tab-dash" aria-selected="false">📊 Vivaran</button>
+  </nav>
 </header>
+
 <main>
+
+<!-- ── TAB 1: BOLEIN (Voice) ── -->
 <section id="talk">
-<button id="mic" aria-label="Shikayat bolna shuru karein"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
-<div id="state" aria-live="polite">Mic dabakar apni shikayat bolein</div>
-<div id="said" aria-live="polite">Paani, bijli, sadak, safai ya streetlight ki shikayat.</div>
-<div id="heard"></div>
-<div id="confirm" hidden><button id="yes">Haan</button><button id="no">Nahi</button></div>
-<div id="warn" hidden>Is browser mein mic support nahi hai. Chrome use karein, ya jawab neeche likhkar bhejein.</div>
-<form id="typed-form"><input id="typed" placeholder="Ya yahan likhein" aria-label="Jawab likhein" autocomplete="off"><button>Bhejein</button></form>
-<div id="result" hidden><small>Aapka reference number</small><strong id="rid"></strong><small>Prototype mein shikayat Nivaran par save hoti hai.</small></div>
+  <div class="mic-wrap">
+    <button id="mic" aria-label="Shikayat bolna shuru karein">
+      <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>
+      </svg>
+    </button>
+    <div class="waves" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div id="state-label" aria-live="polite">Mic dabakar apni shikayat bolein</div>
+  <div id="said" aria-live="polite">Paani, bijli, sadak, safai, streetlight…<br>Jo bhi takleef ho, boliye.</div>
+  <div id="heard" aria-live="polite"></div>
+
+  <div id="parse-preview" hidden>
+    <div class="chip" id="chip-cat"></div>
+    <div class="chip" id="chip-loc"></div>
+    <div class="chip" id="chip-dur" hidden></div>
+  </div>
+
+  <div id="confirm" hidden>
+    <button id="yes">✓ Haan</button>
+    <button id="no">✗ Nahi</button>
+  </div>
+
+  <div id="photo-row" hidden>
+    <label id="photo-label" for="photo-file">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      Photo lagayein (optional)
+    </label>
+    <input type="file" id="photo-file" accept="image/*" capture="environment">
+    <img id="photo-thumb" alt="Attached photo">
+  </div>
+
+  <div id="warn" hidden>⚠️ Is browser mein mic support nahi hai. Chrome use karein, ya neeche likhkar shikayat bhejein.</div>
+
+  <form id="typed-form">
+    <input id="typed" type="text" placeholder="Ya yahan likhein apni shikayat" aria-label="Shikayat likhein" autocomplete="off">
+    <button type="submit">Bhejein →</button>
+  </form>
+
+  <div id="result" hidden>
+    <div class="ref-label">✅ Shikayat darj ho gayi!</div>
+    <strong class="ref-num" id="rid"></strong>
+    <div class="ref-dept" id="rdept"></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Yeh number save kar lein — status track karne ke liye.</div>
+  </div>
 </section>
+
+<!-- ── TAB 2: SHIKAYATEIN (List) ── -->
 <section id="list" hidden>
-<div class="table-wrap"><table><thead><tr><th>ID</th><th>Samasya</th><th>Jagah</th><th>Kab se</th><th>Sthiti</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="list-filters">
+    <select id="filter-cat" aria-label="Category filter">
+      <option value="">Sabhi samasya</option>
+    </select>
+    <select id="filter-status" aria-label="Status filter">
+      <option value="">Sabhi sthiti</option>
+      <option value="submitted">Darj</option>
+      <option value="review">Jaanch mein</option>
+      <option value="resolved">Hal ho gayi</option>
+    </select>
+    <button id="sort-btn">🔥 Votes se sort karein</button>
+  </div>
+  <div id="cards" class="cards"></div>
+  <div id="no-items" hidden>Koi shikayat nahi mili. Pehli shikayat aap darj karein! 🎤</div>
 </section>
+
+<!-- ── TAB 3: VIVARAN (Dashboard) ── -->
+<section id="dash" hidden>
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num" id="d-total">–</div>
+      <div class="stat-lbl">Kul Shikayatein</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="d-pending" style="color:var(--saffron)">–</div>
+      <div class="stat-lbl">Prateeksha mein</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="d-pct" style="color:var(--green)">–</div>
+      <div class="stat-lbl">Hal ho gayi %</div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">📊 Samasya ke prakar</div>
+    <div id="cat-chart"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">📍 Sabse zyada prabhavit ilake</div>
+    <div id="area-chart"></div>
+  </div>
+</section>
+
 </main>
+
 <script>
-const $ = (s) => document.querySelector(s);
+'use strict';
+
+const $ = s => document.querySelector(s);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const LABEL = { water: 'Paani', electricity: 'Bijli', roads: 'Sadak', sanitation: 'Safai', streetlight: 'Streetlight' };
-const STATUS = { submitted: 'Darj ho gayi', review: 'Jaanch mein', resolved: 'Hal ho gayi' };
-const STATUS_SPEECH = { submitted: 'darj ho chuki hai', review: 'jaanch mein hai', resolved: 'hal ho chuki hai' };
-const YES = ['haan', 'han', 'ha', 'yes', 'sahi', 'theek', 'ok', 'okay', 'हाँ', 'हां', 'सही', 'ठीक'];
-const NO = ['nahi', 'nahin', 'no', 'galat', 'नहीं', 'गलत'];
-let rec = null, pending = null, busy = false;
 
-const words = (t) => t.toLowerCase().split(/[\s,.।!?]+/);
-const yes = (t) => words(t).some((w) => YES.includes(w));
-const no = (t) => words(t).some((w) => NO.includes(w));
-const isStatus = (t) => /status|kya hua|क्या हुआ|स्टेटस/i.test(t);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const digits = (id) => id.replace('NIV-', '').split('').join(' ');
+// ── Constants ────────────────────────────────────────────────────────────
+const LABEL = {
+  water:'💧 Paani', electricity:'⚡ Bijli', roads:'🛣️ Sadak',
+  sanitation:'🗑️ Safai', streetlight:'💡 Streetlight', parks:'🌳 Park',
+  traffic:'🚦 Traffic', noise:'🔊 Shor', stray:'🐕 Awara Janwar', building:'🏚️ Nirman',
+};
+const DEPT = {
+  water:'Jal Board', electricity:'Electricity Board', roads:'PWD',
+  sanitation:'Municipal Corp', streetlight:'Electricity Board', parks:'Horticulture',
+  traffic:'Traffic Police', noise:'Police', stray:'Animal Control', building:'Town Planning',
+};
+const STATUS_LABEL   = { submitted:'Darj ho gayi', review:'Jaanch mein', resolved:'Hal ho gayi' };
+const STATUS_SPEECH  = { submitted:'darj ho chuki hai', review:'jaanch mein hai', resolved:'hal ho chuki hai' };
+const YES_W = ['haan','han','ha','yes','sahi','theek','ok','okay','haa','हाँ','हां','सही','ठीक','bilkul','correct','han ji'];
+const NO_W  = ['nahi','nahin','no','galat','nope','mat','chodo','نهيں','नहीं','गलत'];
 
-function setState(s, msg) { document.body.dataset.state = s; if (msg) $('#state').textContent = msg; }
+// ── State ────────────────────────────────────────────────────────────────
+let rec = null, pendingResolve = null, busy = false, sortByVotes = false;
+let pendingPhotoFile = null;
+let activeTab = 'talk';
+
+// Unique voter ID per browser session
+const voterId = (() => {
+  let v = localStorage.getItem('niv_voter');
+  if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('niv_voter', v); }
+  return v;
+})();
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words   = t => t.toLowerCase().split(/[\s,.।!?]+/);
+const isYes   = t => words(t).some(w => YES_W.includes(w));
+const isNo    = t => words(t).some(w => NO_W.includes(w));
+const isTrack = t => /status|kya hua|क्या हुआ|स्टेटस|track|meri shikayat/i.test(t);
+const digits  = id => id.replace('NIV-', '').split('').join(' ');
+
+// ── Voice helpers ────────────────────────────────────────────────────────
+function setState(s, msg) {
+  document.body.dataset.state = s;
+  if (msg) $('#state-label').textContent = msg;
+}
+
 function say(msg) {
-  setState('speaking', 'Nivaran bol raha hai…'); $('#said').textContent = msg;
-  return new Promise((res) => {
-    if (!('speechSynthesis' in window)) return setTimeout(res, 800);
+  setState('speaking', 'Nivaran bol raha hai…');
+  $('#said').textContent = msg;
+  return new Promise(res => {
+    if (!window.speechSynthesis) return setTimeout(res, 1000);
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(msg); u.lang = 'hi-IN'; u.rate = 0.95;
+    const u = new SpeechSynthesisUtterance(msg);
+    u.lang = 'hi-IN'; u.rate = 0.92; u.pitch = 1.05;
     u.onend = u.onerror = () => res();
     speechSynthesis.speak(u);
   });
 }
+
 function listen() {
-  return new Promise((res) => {
-    if (!SR) return; // no mic support: the typed box answers instead
-    rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+  return new Promise(res => {
+    if (!SR) return res('');
+    rec = new SR();
+    rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 2;
     let got = '';
-    rec.onresult = (e) => { got = e.results[0][0].transcript; };
-    rec.onend = () => res(got); rec.onerror = () => res('');
+    rec.onresult = e => {
+      got = Array.from(e.results[0]).map(r => r.transcript).join(' ');
+      $('#heard').textContent = `"${got}"`;
+    };
+    rec.onend   = () => res(got);
+    rec.onerror = () => res('');
     try { rec.start(); } catch { res(''); }
   });
 }
+
 async function ask() {
-  setState('listening', 'Sun raha hoon…'); $('#heard').textContent = '';
-  const t = await Promise.race([listen(), new Promise((r) => { pending = r; })]);
-  pending = null; try { rec && rec.abort(); } catch {}
-  $('#heard').textContent = t ? `“${t}”` : '';
+  setState('listening', 'Sun raha hoon…');
+  $('#heard').textContent = '';
+  const t = await Promise.race([
+    listen(),
+    new Promise(r => { pendingResolve = r; }),
+  ]);
+  pendingResolve = null;
+  try { rec && rec.abort(); } catch {}
   return (t || '').trim();
 }
-const provide = (t) => pending && pending(t);
-const parse = (text) => fetch('/api/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).then((r) => r.json());
 
-async function converse(again = false) {
+const provide = t => pendingResolve && pendingResolve(t);
+
+// ── API calls ────────────────────────────────────────────────────────────
+async function apiParse(text) {
+  const r = await fetch('/api/parse', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  return r.json();
+}
+
+function showPreview(d) {
+  if (!d.category && !d.location) { $('#parse-preview').hidden = true; return; }
+  $('#parse-preview').hidden = false;
+  $('#chip-cat').innerHTML = d.category ? (LABEL[d.category] || d.category) : '❓ Samasya?';
+  $('#chip-loc').innerHTML = d.location ? `📍 ${esc(d.location)}` : '📍 Jagah?';
+  if (d.duration) { $('#chip-dur').hidden = false; $('#chip-dur').innerHTML = `🕐 ${esc(d.duration)} se`; }
+  else { $('#chip-dur').hidden = true; }
+}
+
+// ── Core conversation flow ───────────────────────────────────────────────
+async function converse(retry = false) {
   $('#result').hidden = true;
-  await say(again ? 'Theek hai, dobara batayein.' : 'Namaste, apni shikayat bolein.');
-  let t = await ask();
-  if (!t) { await say('Awaaz saaf nahi aayi, kripya dobara boliye.'); t = await ask(); }
-  if (!t) return say('Kuch sunai nahi diya. Mic dabakar dobara koshish karein.');
-  if (isStatus(t)) return statusFlow();
+  $('#parse-preview').hidden = true;
+  pendingPhotoFile = null;
+  $('#photo-thumb').style.display = 'none';
 
-  const d = { text: t, ...(await parse(t)) };
+  await say(retry
+    ? 'Theek hai, dobara batayein apni shikayat.'
+    : 'Namaste! Apni shikayat boliye — paani, bijli, sadak, safai, ya kuch aur bhi.'
+  );
+
+  let t = await ask();
+  if (!t) { await say('Awaaz saaf nahi aayi. Dobara boliye.'); t = await ask(); }
+  if (!t) return say('Kuch sunai nahi diya. Neeche text mein likh sakte hain, ya dobara koshish karein.');
+  if (isTrack(t)) return trackFlow();
+
+  setState('processing', 'Samajh raha hoon…');
+  const d = { text: t, ...(await apiParse(t)) };
+  showPreview(d);
+
+  // Fill in missing fields with follow-up questions (max 3 attempts)
   for (let i = 0; i < 3 && (!d.category || !d.location); i++) {
     const needCat = !d.category;
-    await say(needCat ? 'Kis cheez ki shikayat hai? Paani, bijli, sadak, safai ya streetlight?' : 'Kaunsa area ya mohalla hai?');
-    const a = await ask(); if (!a) continue;
-    const p = await parse(a);
-    if (needCat) d.category = p.category; else d.location = p.location || a;
-    d.location = d.location || p.location; d.duration = d.duration || p.duration; d.text += ' ' + a;
+    await say(needCat
+      ? 'Kis cheez ki samasya hai? Paani, bijli, sadak, safai, ya kuch aur?'
+      : 'Kaunse area ya mohalle mein yeh samasya hai?'
+    );
+    const a = await ask();
+    if (!a) continue;
+    setState('processing', 'Samajh raha hoon…');
+    const p = await apiParse(a);
+    if (needCat && p.category) d.category = p.category;
+    if (!d.location) d.location = p.location || (needCat ? null : a);
+    if (!d.duration && p.duration) d.duration = p.duration;
+    d.text += ' ' + a;
+    showPreview(d);
   }
-  if (!d.category || !d.location) return say('Poori jaankari nahi mili. Mic dabakar dobara koshish karein.');
 
+  if (!d.category || !d.location) {
+    return say('Poori jaankari nahi mili. Neeche text mein likh kar bhejein ya dobara koshish karein.');
+  }
+
+  // Confirm loop
   for (let tries = 0; tries < 2; tries++) {
     $('#confirm').hidden = false;
-    await say(`${LABEL[d.category]} ki shikayat, ${d.location}${d.duration ? ', ' + d.duration + ' se' : ''}. Kya yeh sahi hai? Haan ya nahi bolein.`);
+    $('#photo-row').hidden = false;
+    await say(`${LABEL[d.category]} ki shikayat, ${d.location}${d.duration ? ', ' + d.duration + ' se' : ''}. Kya yeh sahi hai? Haan ya nahi boliye.`);
     const a = await ask();
-    if (yes(a)) { $('#confirm').hidden = true; return file(d); }
-    if (no(a)) { $('#confirm').hidden = true; return converse(true); }
+    if (isYes(a)) { $('#confirm').hidden = true; $('#photo-row').hidden = true; return fileComplaint(d); }
+    if (isNo(a))  { $('#confirm').hidden = true; $('#photo-row').hidden = true; return converse(true); }
   }
-  $('#confirm').hidden = true;
-  return say('Confirm nahi hua, isliye shikayat darj nahi ki gayi.');
+  $('#confirm').hidden = true; $('#photo-row').hidden = true;
+  return say('Confirm nahi hua. Dobara koshish karein.');
 }
 
-async function file(d) {
-  const r = await fetch('/api/complaints', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-  if (!r.ok) return say('Shikayat save nahi ho saki. Kripya dobara koshish karein.');
+async function fileComplaint(d) {
+  const fd = new FormData();
+  fd.append('category', d.category);
+  fd.append('location', d.location);
+  if (d.duration) fd.append('duration', d.duration);
+  if (d.summary)  fd.append('summary', d.summary);
+  fd.append('text', d.text);
+  if (pendingPhotoFile) fd.append('photo', pendingPhotoFile);
+
+  const r = await fetch('/api/complaints', { method: 'POST', body: fd });
+  if (!r.ok) return say('Shikayat save nahi ho saki. Dobara koshish karein.');
   const c = await r.json();
-  try { localStorage.setItem('lastId', c.id); } catch {}
-  $('#rid').textContent = c.id; $('#result').hidden = false;
-  loadList();
-  return say(`Aapki shikayat darj ho gayi hai. Aapka reference number hai ${digits(c.id)}.`);
+  try { localStorage.setItem('niv_lastId', c.id); } catch {}
+
+  $('#rid').textContent = c.id;
+  $('#rdept').textContent = `📋 Bheja gaya: ${DEPT[c.category] || 'Concerned Dept.'}`;
+  $('#result').hidden = false;
+  pendingPhotoFile = null;
+  if (activeTab === 'list') loadList();
+  return say(`Aapki shikayat darj ho gayi. Reference number hai ${digits(c.id)}. Hum jald karyavahi karenge.`);
 }
 
-async function statusFlow() {
-  let id = null; try { id = localStorage.getItem('lastId'); } catch {}
-  if (!id) return say('Abhi tak aapne koi shikayat darj nahi ki hai.');
+async function trackFlow() {
+  let id; try { id = localStorage.getItem('niv_lastId'); } catch {}
+  if (!id) return say('Is device se abhi tak koi shikayat darj nahi hui hai.');
   const r = await fetch('/api/complaints/' + id);
   if (!r.ok) return say('Yeh shikayat nahi mili.');
   const c = await r.json();
-  return say(`Aapki shikayat ${digits(c.id)} abhi ${STATUS_SPEECH[c.status]}.`);
+  return say(`Aapki shikayat ${digits(c.id)} abhi ${STATUS_SPEECH[c.status] || c.status}.`);
 }
 
 async function run() {
-  if (busy) return; busy = true; $('#mic').disabled = true;
-  try { await converse(); } catch { await say('Kuch gadbad ho gayi. Dobara koshish karein.'); }
-  busy = false; $('#mic').disabled = false; $('#confirm').hidden = true;
+  if (busy) return;
+  busy = true; $('#mic').disabled = true;
+  try { await converse(); }
+  catch (e) { console.error(e); await say('Kuch gadbad ho gayi. Dobara koshish karein.'); }
+  busy = false; $('#mic').disabled = false;
+  $('#confirm').hidden = true; $('#photo-row').hidden = true;
+  $('#parse-preview').hidden = true;
   setState('idle', 'Mic dabakar apni shikayat bolein');
 }
 
+// ── List Tab ─────────────────────────────────────────────────────────────
 async function loadList() {
-  const list = await fetch('/api/complaints').then((r) => r.json());
-  $('#rows').innerHTML = list.map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(LABEL[c.category] || c.category)}</td><td>${esc(c.location)}</td><td>${esc(c.duration || '–')}</td><td><span class="pill ${esc(c.status)}">${STATUS[c.status] || esc(c.status)}</span></td><td>${c.status === 'resolved' ? '' : `<button data-id="${esc(c.id)}">Aage badhayein</button>`}</td></tr>`).join('');
+  const cat  = $('#filter-cat').value;
+  const st   = $('#filter-status').value;
+  const sort = sortByVotes ? 'votes' : '';
+  const params = new URLSearchParams();
+  if (cat)  params.set('category', cat);
+  if (st)   params.set('status', st);
+  if (sort) params.set('sort', sort);
+  const list = await fetch('/api/complaints?' + params).then(r => r.json()).catch(() => []);
+  const voted = JSON.parse(localStorage.getItem('niv_voted') || '{}');
+
+  if (!list.length) {
+    $('#cards').innerHTML = '';
+    $('#no-items').hidden = false;
+    return;
+  }
+  $('#no-items').hidden = true;
+
+  $('#cards').innerHTML = list.map(c => {
+    const icon = (LABEL[c.category] || '📌 ').split(' ')[0];
+    const hasVoted = voted[c.id];
+    return `
+<div class="card">
+  <div class="card-top">
+    <div class="cat-icon">${icon}</div>
+    <div class="card-meta">
+      <strong>${esc(LABEL[c.category] || c.category)}</strong>
+      <div class="card-id">${esc(c.id)}</div>
+      <div class="card-loc">
+        <span>📍 ${esc(c.location)}</span>
+        ${c.duration ? `<span>🕐 ${esc(c.duration)} se</span>` : ''}
+      </div>
+    </div>
+    <span class="pill ${esc(c.status)}">${STATUS_LABEL[c.status] || esc(c.status)}</span>
+  </div>
+  ${(c.summary || c.text) ? `<div class="card-text">${esc((c.summary || c.text).slice(0, 120))}${(c.summary || c.text).length > 120 ? '…' : ''}</div>` : ''}
+  ${c.photo ? `<img class="card-photo" src="${esc(c.photo)}" alt="Shikayat ki photo" loading="lazy">` : ''}
+  <div class="card-actions">
+    <button class="vote-btn ${hasVoted ? 'voted' : ''}" data-vote="${esc(c.id)}" title="${hasVoted ? 'Aapne vote kar diya hai' : 'Mujhe bhi yeh samasya hai'}">
+      🔥 ${c.votes || 0} prabhavit
+    </button>
+    <span class="dept-badge">${esc(DEPT[c.category] || '')}</span>
+    ${c.status !== 'resolved' ? `<button class="adv-btn" data-adv="${esc(c.id)}">Aage badhayein →</button>` : ''}
+  </div>
+</div>`;
+  }).join('');
 }
 
+// ── Dashboard ─────────────────────────────────────────────────────────────
+async function loadDash() {
+  const data = await fetch('/api/analytics').then(r => r.json()).catch(() => null);
+  if (!data) return;
+
+  $('#d-total').textContent   = data.total;
+  $('#d-pending').textContent = (data.byStatus.submitted || 0) + (data.byStatus.review || 0);
+  $('#d-pct').textContent     = data.resolutionRate + '%';
+
+  // Category bar chart
+  const cats = Object.entries(data.byCategory).sort((a, b) => b[1] - a[1]);
+  const maxC = cats[0]?.[1] || 1;
+  $('#cat-chart').innerHTML = cats.length
+    ? cats.map(([cat, n]) => `
+      <div class="bar-row">
+        <div class="bar-lbl">${esc(LABEL[cat] || cat)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxC*100).toFixed(1)}%"></div></div>
+        <div class="bar-n">${n}</div>
+      </div>`).join('')
+    : '<div style="color:var(--muted);font-size:14px">Koi data nahi</div>';
+
+  // Area bar chart
+  const maxA = data.topAreas[0]?.[1] || 1;
+  $('#area-chart').innerHTML = data.topAreas.length
+    ? data.topAreas.map(([area, n]) => `
+      <div class="bar-row">
+        <div class="bar-lbl">${esc(area)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxA*100).toFixed(1)}%;background:var(--saffron)"></div></div>
+        <div class="bar-n">${n}</div>
+      </div>`).join('')
+    : '<div style="color:var(--muted);font-size:14px">Koi data nahi</div>';
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────
 function showTab(name) {
-  $('#talk').hidden = name !== 'talk'; $('#list').hidden = name !== 'list';
-  $('#tab-talk').setAttribute('aria-selected', name === 'talk'); $('#tab-list').setAttribute('aria-selected', name === 'list');
+  activeTab = name;
+  ['talk', 'list', 'dash'].forEach(t => {
+    const section = $(`#${t}`);
+    if (section) section.hidden = (t !== name);
+    const btn = $(`#tab-${t}`);
+    if (btn) btn.setAttribute('aria-selected', t === name ? 'true' : 'false');
+  });
   if (name === 'list') loadList();
+  if (name === 'dash') loadDash();
 }
 
-$('#mic').onclick = run;
-$('#yes').onclick = () => provide('haan');
-$('#no').onclick = () => provide('nahi');
-$('#typed-form').onsubmit = (e) => { e.preventDefault(); const v = $('#typed').value.trim(); if (v && pending) { provide(v); $('#typed').value = ''; } };
+// ── Initialise ────────────────────────────────────────────────────────────
+async function init() {
+  // Fetch server status
+  const status = await fetch('/api/status').then(r => r.json()).catch(() => ({ ai: false, categories: [] }));
+
+  // Update AI badge
+  const badge = $('#ai-badge');
+  if (status.ai) {
+    badge.textContent = '🤖 Gemini AI';
+    badge.classList.add('on');
+  } else {
+    badge.title = status.aiKeyHint || 'Basic rule-based parser';
+  }
+
+  // Populate category filter
+  const catSel = $('#filter-cat');
+  (status.categories || []).forEach(({ id, label, emoji }) => {
+    const o = document.createElement('option');
+    o.value = id; o.textContent = `${emoji} ${label}`;
+    catSel.appendChild(o);
+  });
+}
+
+// ── Event listeners ───────────────────────────────────────────────────────
+$('#mic').onclick   = run;
+$('#yes').onclick   = () => provide('haan');
+$('#no').onclick    = () => provide('nahi');
+
+$('#typed-form').onsubmit = e => {
+  e.preventDefault();
+  const v = $('#typed').value.trim();
+  if (!v) return;
+  if (pendingResolve) {
+    // Feed text into active voice session
+    provide(v); $('#typed').value = '';
+  } else if (!busy) {
+    // Direct text submit — parse and file without voice loop
+    busy = true; $('#mic').disabled = true;
+    apiParse(v).then(async d => {
+      d.text = v;
+      if (d.category && d.location) {
+        await fileComplaint(d);
+      } else {
+        await say('Category aur jagah dono zaroori hai. Puri shikayat likhein, jaise: "Rajendra Nagar mein 3 din se paani nahi aa raha".');
+      }
+    }).catch(() => say('Kuch gadbad ho gayi.')).finally(() => {
+      busy = false; $('#mic').disabled = false;
+      setState('idle', 'Mic dabakar apni shikayat bolein');
+    });
+    $('#typed').value = '';
+  }
+};
+
+$('#photo-file').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  pendingPhotoFile = file;
+  const thumb = $('#photo-thumb');
+  thumb.src = URL.createObjectURL(file);
+  thumb.style.display = 'block';
+};
+
 $('#tab-talk').onclick = () => showTab('talk');
 $('#tab-list').onclick = () => showTab('list');
-$('#rows').onclick = async (e) => { const id = e.target.dataset.id; if (id) { await fetch(`/api/complaints/${id}/advance`, { method: 'POST' }); loadList(); } };
+$('#tab-dash').onclick = () => showTab('dash');
+
+$('#filter-cat').onchange    = loadList;
+$('#filter-status').onchange = loadList;
+$('#sort-btn').onclick = function() {
+  sortByVotes = !sortByVotes;
+  this.classList.toggle('on', sortByVotes);
+  loadList();
+};
+
+// Delegate vote and advance button clicks
+$('#cards').onclick = async e => {
+  // Vote button
+  const voteId = e.target.closest('[data-vote]')?.dataset.vote;
+  if (voteId) {
+    const voted = JSON.parse(localStorage.getItem('niv_voted') || '{}');
+    if (voted[voteId]) return; // already voted
+    const r = await fetch(`/api/complaints/${voteId}/vote`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ voterId }),
+    });
+    if (r.ok) {
+      voted[voteId] = true;
+      localStorage.setItem('niv_voted', JSON.stringify(voted));
+      loadList();
+    }
+    return;
+  }
+  // Advance button
+  const advId = e.target.closest('[data-adv]')?.dataset.adv;
+  if (advId) {
+    await fetch(`/api/complaints/${advId}/advance`, { method: 'POST' });
+    loadList();
+  }
+};
+
 if (!SR) $('#warn').hidden = false;
-setInterval(() => { if (!$('#list').hidden) loadList(); }, 5000);
+
+// Auto-refresh list in background
+setInterval(() => { if (activeTab === 'list') loadList(); }, 10000);
+
+init();
 </script>
 </body>
 </html>

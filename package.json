@@ -1,9 +1,16 @@
 {
   "name": "nivaran",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Voice-first civic complaint assistant (Hindi/English)",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
-  "dependencies": { "express": "^4.21.2" }
+  "description": "Voice-first civic complaint assistant for India – Hindi/English/Hinglish",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
 }
