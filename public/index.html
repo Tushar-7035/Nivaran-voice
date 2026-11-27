@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivaran – boliye, shikayat darj kijiye</title>
+<style>
+:root{--ink:#0F1E4D;--indigo:#1F3A8A;--saffron:#F28C28;--paper:#F3F5FA;--line:#D9DFEE;--ok:#1B7F4B;--no:#B3261E;--muted:#4A5578}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.5}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}
+header b{font-size:22px;letter-spacing:-.5px}
+nav{margin-left:auto;display:flex;gap:6px}
+nav button{border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--indigo);color:#fff}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+#talk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+#mic{width:168px;height:168px;border-radius:50%;border:0;background:var(--indigo);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px #fff,0 0 0 12px var(--line)}
+#mic:disabled{cursor:default;opacity:.85}
+body[data-state=listening] #mic{background:var(--saffron);animation:pulse 1.2s ease-in-out infinite}
+body[data-state=speaking] #mic{background:var(--ink)}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #fff,0 0 0 20px var(--saffron)}}
+@media (prefers-reduced-motion:reduce){body[data-state=listening] #mic{animation:none}}
+#mic:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+#state{font-weight:700;color:var(--indigo);min-height:1.5em}
+#said{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3;min-height:2.6em;max-width:560px}
+#heard{color:var(--muted);min-height:1.5em;font-style:italic}
+#confirm{display:flex;gap:12px}
+#confirm button{font:inherit;font-weight:700;font-size:20px;padding:14px 36px;border:0;border-radius:14px;color:#fff;cursor:pointer}
+#yes{background:var(--ok)}#no{background:var(--no)}
+#typed-form{display:flex;gap:8px;width:100%;max-width:460px}
+#typed{flex:1;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#typed-form button{font:inherit;font-weight:600;padding:12px 18px;border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:12px;cursor:pointer}
+#warn{background:#FFF3E0;border:1px solid var(--saffron);padding:10px 14px;border-radius:12px;max-width:520px}
+#result{background:#fff;border:2px solid var(--ok);border-radius:18px;padding:18px 28px}
+#result small{color:var(--muted)}
+#result strong{display:block;font-size:clamp(40px,9vw,60px);letter-spacing:4px;color:var(--ok)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-weight:600;font-size:14px}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.submitted{background:#E5EAF8;color:var(--indigo)}.review{background:#FFF0DB;color:#8A4B00}.resolved{background:#DDF3E6;color:var(--ok)}
+td button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-state="idle">
+<header>
+<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect x="10" y="10" width="140" height="120" rx="38" fill="#1F3A8A"/><path d="M38 124 L38 152 L74 126 Z" fill="#1F3A8A"/><rect x="34" y="62" width="11" height="34" rx="5.5" fill="#fff"/><rect x="54" y="46" width="11" height="66" rx="5.5" fill="#fff"/><rect x="74" y="58" width="11" height="42" rx="5.5" fill="#fff"/><path d="M96 80 L110 94 L134 62" fill="none" stroke="#F28C28" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<b>Nivaran</b>
+<nav role="tablist">
+<button role="tab" id="tab-talk" aria-selected="true">Bolein</button>
+<button role="tab" id="tab-list" aria-selected="false">Shikayatein</button>
+</nav>
+</header>
+<main>
+<section id="talk">
+<button id="mic" aria-label="Shikayat bolna shuru karein"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+<div id="state" aria-live="polite">Mic dabakar apni shikayat bolein</div>
+<div id="said" aria-live="polite">Paani, bijli, sadak, safai ya streetlight ki shikayat.</div>
+<div id="heard"></div>
+<div id="confirm" hidden><button id="yes">Haan</button><button id="no">Nahi</button></div>
+<div id="warn" hidden>Is browser mein mic support nahi hai. Chrome use karein, ya jawab neeche likhkar bhejein.</div>
+<form id="typed-form"><input id="typed" placeholder="Ya yahan likhein" aria-label="Jawab likhein" autocomplete="off"><button>Bhejein</button></form>
+<div id="result" hidden><small>Aapka reference number</small><strong id="rid"></strong><small>Prototype mein shikayat Nivaran par save hoti hai.</small></div>
+</section>
+<section id="list" hidden>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Samasya</th><th>Jagah</th><th>Kab se</th><th>Sthiti</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const LABEL = { water: 'Paani', electricity: 'Bijli', roads: 'Sadak', sanitation: 'Safai', streetlight: 'Streetlight' };
+const STATUS = { submitted: 'Darj ho gayi', review: 'Jaanch mein', resolved: 'Hal ho gayi' };
+const STATUS_SPEECH = { submitted: 'darj ho chuki hai', review: 'jaanch mein hai', resolved: 'hal ho chuki hai' };
+const YES = ['haan', 'han', 'ha', 'yes', 'sahi', 'theek', 'ok', 'okay', 'हाँ', 'हां', 'सही', 'ठीक'];
+const NO = ['nahi', 'nahin', 'no', 'galat', 'नहीं', 'गलत'];
+let rec = null, pending = null, busy = false;
+
+const words = (t) => t.toLowerCase().split(/[\s,.।!?]+/);
+const yes = (t) => words(t).some((w) => YES.includes(w));
+const no = (t) => words(t).some((w) => NO.includes(w));
+const isStatus = (t) => /status|kya hua|क्या हुआ|स्टेटस/i.test(t);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = (id) => id.replace('NIV-', '').split('').join(' ');
+
+function setState(s, msg) { document.body.dataset.state = s; if (msg) $('#state').textContent = msg; }
+function say(msg) {
+  setState('speaking', 'Nivaran bol raha hai…'); $('#said').textContent = msg;
+  return new Promise((res) => {
+    if (!('speechSynthesis' in window)) return setTimeout(res, 800);
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(msg); u.lang = 'hi-IN'; u.rate = 0.95;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+  });
+}
+function listen() {
+  return new Promise((res) => {
+    if (!SR) return; // no mic support: the typed box answers instead
+    rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+    let got = '';
+    rec.onresult = (e) => { got = e.results[0][0].transcript; };
+    rec.onend = () => res(got); rec.onerror = () => res('');
+    try { rec.start(); } catch { res(''); }
+  });
+}
+async function ask() {
+  setState('listening', 'Sun raha hoon…'); $('#heard').textContent = '';
+  const t = await Promise.race([listen(), new Promise((r) => { pending = r; })]);
+  pending = null; try { rec && rec.abort(); } catch {}
+  $('#heard').textContent = t ? `“${t}”` : '';
+  return (t || '').trim();
+}
+const provide = (t) => pending && pending(t);
+const parse = (text) => fetch('/api/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).then((r) => r.json());
+
+async function converse(again = false) {
+  $('#result').hidden = true;
+  await say(again ? 'Theek hai, dobara batayein.' : 'Namaste, apni shikayat bolein.');
+  let t = await ask();
+  if (!t) { await say('Awaaz saaf nahi aayi, kripya dobara boliye.'); t = await ask(); }
+  if (!t) return say('Kuch sunai nahi diya. Mic dabakar dobara koshish karein.');
+  if (isStatus(t)) return statusFlow();
+
+  const d = { text: t, ...(await parse(t)) };
+  for (let i = 0; i < 3 && (!d.category || !d.location); i++) {
+    const needCat = !d.category;
+    await say(needCat ? 'Kis cheez ki shikayat hai? Paani, bijli, sadak, safai ya streetlight?' : 'Kaunsa area ya mohalla hai?');
+    const a = await ask(); if (!a) continue;
+    const p = await parse(a);
+    if (needCat) d.category = p.category; else d.location = p.location || a;
+    d.location = d.location || p.location; d.duration = d.duration || p.duration; d.text += ' ' + a;
+  }
+  if (!d.category || !d.location) return say('Poori jaankari nahi mili. Mic dabakar dobara koshish karein.');
+
+  for (let tries = 0; tries < 2; tries++) {
+    $('#confirm').hidden = false;
+    await say(`${LABEL[d.category]} ki shikayat, ${d.location}${d.duration ? ', ' + d.duration + ' se' : ''}. Kya yeh sahi hai? Haan ya nahi bolein.`);
+    const a = await ask();
+    if (yes(a)) { $('#confirm').hidden = true; return file(d); }
+    if (no(a)) { $('#confirm').hidden = true; return converse(true); }
+  }
+  $('#confirm').hidden = true;
+  return say('Confirm nahi hua, isliye shikayat darj nahi ki gayi.');
+}
+
+async function file(d) {
+  const r = await fetch('/api/complaints', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+  if (!r.ok) return say('Shikayat save nahi ho saki. Kripya dobara koshish karein.');
+  const c = await r.json();
+  try { localStorage.setItem('lastId', c.id); } catch {}
+  $('#rid').textContent = c.id; $('#result').hidden = false;
+  loadList();
+  return say(`Aapki shikayat darj ho gayi hai. Aapka reference number hai ${digits(c.id)}.`);
+}
+
+async function statusFlow() {
+  let id = null; try { id = localStorage.getItem('lastId'); } catch {}
+  if (!id) return say('Abhi tak aapne koi shikayat darj nahi ki hai.');
+  const r = await fetch('/api/complaints/' + id);
+  if (!r.ok) return say('Yeh shikayat nahi mili.');
+  const c = await r.json();
+  return say(`Aapki shikayat ${digits(c.id)} abhi ${STATUS_SPEECH[c.status]}.`);
+}
+
+async function run() {
+  if (busy) return; busy = true; $('#mic').disabled = true;
+  try { await converse(); } catch { await say('Kuch gadbad ho gayi. Dobara koshish karein.'); }
+  busy = false; $('#mic').disabled = false; $('#confirm').hidden = true;
+  setState('idle', 'Mic dabakar apni shikayat bolein');
+}
+
+async function loadList() {
+  const list = await fetch('/api/complaints').then((r) => r.json());
+  $('#rows').innerHTML = list.map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(LABEL[c.category] || c.category)}</td><td>${esc(c.location)}</td><td>${esc(c.duration || '–')}</td><td><span class="pill ${esc(c.status)}">${STATUS[c.status] || esc(c.status)}</span></td><td>${c.status === 'resolved' ? '' : `<button data-id="${esc(c.id)}">Aage badhayein</button>`}</td></tr>`).join('');
+}
+
+function showTab(name) {
+  $('#talk').hidden = name !== 'talk'; $('#list').hidden = name !== 'list';
+  $('#tab-talk').setAttribute('aria-selected', name === 'talk'); $('#tab-list').setAttribute('aria-selected', name === 'list');
+  if (name === 'list') loadList();
+}
+
+$('#mic').onclick = run;
+$('#yes').onclick = () => provide('haan');
+$('#no').onclick = () => provide('nahi');
+$('#typed-form').onsubmit = (e) => { e.preventDefault(); const v = $('#typed').value.trim(); if (v && pending) { provide(v); $('#typed').value = ''; } };
+$('#tab-talk').onclick = () => showTab('talk');
+$('#tab-list').onclick = () => showTab('list');
+$('#rows').onclick = async (e) => { const id = e.target.dataset.id; if (id) { await fetch(`/api/complaints/${id}/advance`, { method: 'POST' }); loadList(); } };
+if (!SR) $('#warn').hidden = false;
+setInterval(() => { if (!$('#list').hidden) loadList(); }, 5000);
+</script>
+</body>
+</html>
