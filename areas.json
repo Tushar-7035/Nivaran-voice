@@ -1,0 +1,10 @@
+{
+  "_note": "SAMPLE DATA ONLY. The ward numbers and pincodes below are placeholders for the demo. Replace them with the real ward list from your city's municipal corporation and the India Post pincode directory before any real use.",
+  "areas": [
+    { "label": "Gandhi Nagar, Meerut", "city": "Meerut", "names": ["gandhi nagar", "गांधी नगर", "गाँधी नगर"], "ward": "14", "pincode": "250001" },
+    { "label": "Sector 12, Meerut", "city": "Meerut", "names": ["sector 12", "सेक्टर 12"], "ward": "9", "pincode": "250002" },
+    { "label": "Rajendra Nagar, Meerut", "city": "Meerut", "names": ["rajendra nagar", "राजेंद्र नगर", "राजेन्द्र नगर"], "ward": "21", "pincode": "250003" },
+    { "label": "Shastri Nagar, Meerut", "city": "Meerut", "names": ["shastri nagar", "शास्त्री नगर"], "ward": "30", "pincode": "250004" },
+    { "label": "Shiv Chowk, Meerut", "city": "Meerut", "names": ["shiv chowk", "शिव चौक"], "ward": "5", "pincode": "250002" }
+  ]
+}

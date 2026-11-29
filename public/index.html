@@ -1,701 +1,370 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1B3D8F">
-<meta name="description" content="Apni shikayat boliye – Nivaran darj karega">
-<title>Nivaran – Apni Awaaz, Apna Haq</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Nivaran</title>
 <style>
-:root {
-  --navy:    #1B3D8F;
-  --navy-dk: #122C6A;
-  --saffron: #FF8C00;
-  --green:   #138808;
-  --red:     #C0392B;
-  --paper:   #F4F7FF;
-  --white:   #FFFFFF;
-  --muted:   #64748B;
-  --border:  #E2E8F0;
-  --shadow:  0 2px 12px rgba(27,61,143,.10);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:#1A2340;font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.55;min-height:100dvh}
-
-/* ── Header ── */
-header{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;padding:0 16px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.25);min-height:56px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
-.logo b{font-size:19px;letter-spacing:-.3px}
-.logo small{font-size:11px;color:rgba(255,255,255,.6);display:block;margin-top:-3px}
-#ai-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
-#ai-badge.on{background:rgba(19,136,8,.35);border-color:rgba(19,136,8,.5);color:#8EF07E}
-nav{margin-left:auto;display:flex;gap:3px}
-nav button{border:0;background:none;color:rgba(255,255,255,.65);font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
-nav button[aria-selected=true]{background:rgba(255,255,255,.18);color:#fff}
-
-/* ── Layout ── */
-main{max-width:740px;margin:0 auto;padding:28px 16px 80px}
-
-/* ── TALK TAB ── */
-#talk{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-
-/* Mic button */
-.mic-wrap{position:relative;padding-bottom:36px}
-#mic{width:156px;height:156px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(27,61,143,.12),0 0 0 20px rgba(27,61,143,.06);transition:background .3s,transform .15s;position:relative}
-#mic:hover:not(:disabled){transform:scale(1.04)}
-#mic:disabled{opacity:.7;cursor:default}
-body[data-state=listening] #mic{background:var(--saffron);animation:pulse 1.3s ease-in-out infinite}
-body[data-state=speaking]  #mic{background:var(--navy-dk)}
-body[data-state=processing] #mic{background:#6C47D0}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(255,140,0,.2),0 0 0 20px rgba(255,140,0,.08)}50%{box-shadow:0 0 0 20px rgba(255,140,0,.2),0 0 0 36px rgba(255,140,0,.06)}}
+:root{--bg:#F4ECD8;--surface:#FBF6E9;--ink:#1B3A2A;--muted:#566B5B;--line:#D8CCAA;--primary:#2F5D3A;--on-primary:#F7F0DC;--yellow:#FBE9A0;--mic:#2F5D3A;--mic-ink:#F7F0DC;--danger:#9C2F1F;--p-sub-bg:#E8DFBE;--p-sub-ink:#1B3A2A;--p-rev-bg:#FBE9A0;--p-rev-ink:#5C4A00;--p-res-bg:#CFE5D2;--p-res-ink:#1B3A2A}
+[data-theme=dark]{--bg:#0E1D14;--surface:#16291D;--ink:#F1E8D0;--muted:#B5BFA8;--line:#2B4434;--primary:#F6E39A;--on-primary:#10241A;--yellow:#F6E39A;--mic:#3E8A57;--mic-ink:#F1E8D0;--danger:#F0907F;--p-sub-bg:#24382B;--p-sub-ink:#F1E8D0;--p-rev-bg:#4B4420;--p-rev-ink:#FBE9A0;--p-res-bg:#1F4A2E;--p-res-ink:#CFE5D2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.5}
+h1,.display{font-family:Georgia,"Noto Serif Devanagari",serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;font-family:Georgia,serif}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button,.ctl{font:inherit;font-weight:600;border:1px solid transparent;background:none;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--primary);color:var(--on-primary)}
+.ctl{border-color:var(--line);color:var(--ink);min-width:44px}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.voice{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+#mic{width:150px;height:150px;border-radius:50%;border:0;background:var(--mic);color:var(--mic-ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 8px var(--surface),0 0 0 10px var(--line)}
+body[data-state=listening] #mic{box-shadow:0 0 0 8px var(--surface),0 0 0 12px var(--yellow);animation:pulse 1.4s ease-in-out infinite}
+body[data-state=speaking] #mic{box-shadow:0 0 0 8px var(--surface),0 0 0 12px var(--primary)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--surface),0 0 0 20px var(--yellow)}}
 @media(prefers-reduced-motion:reduce){body[data-state=listening] #mic{animation:none}}
-
-/* Wave bars (visible only while listening) */
-.waves{display:none;align-items:flex-end;gap:4px;height:28px;position:absolute;bottom:-34px;left:50%;transform:translateX(-50%)}
-body[data-state=listening] .waves{display:flex}
-.waves span{width:4px;border-radius:3px;background:var(--saffron);animation:wave 1s ease-in-out infinite}
-.waves span:nth-child(1){height:8px}
-.waves span:nth-child(2){height:14px;animation-delay:.12s}
-.waves span:nth-child(3){height:20px;animation-delay:.24s}
-.waves span:nth-child(4){height:14px;animation-delay:.36s}
-.waves span:nth-child(5){height:8px;animation-delay:.48s}
-@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-
-/* Text blocks */
-#state-label{font-weight:700;color:var(--navy);font-size:15px;min-height:1.4em;letter-spacing:.01em}
-#said{font-size:clamp(18px,4.5vw,26px);font-weight:700;line-height:1.35;min-height:2.5em;max-width:540px}
-#heard{color:var(--muted);font-style:italic;min-height:1.4em;font-size:14px}
-
-/* Parse preview chips */
-#parse-preview{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 20px;max-width:500px;width:100%}
-.chip{background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
-
-/* Confirm */
-#confirm{display:flex;gap:12px}
-#yes,#no{font:inherit;font-weight:700;font-size:17px;padding:13px 38px;border:0;border-radius:14px;color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
-#yes{background:var(--green)} #yes:hover{transform:scale(1.04);box-shadow:0 4px 16px rgba(19,136,8,.3)}
-#no {background:var(--red)}   #no:hover {transform:scale(1.04);box-shadow:0 4px 16px rgba(192,57,43,.3)}
-
-/* Photo */
-#photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-#photo-label{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px dashed var(--border);border-radius:12px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--muted);transition:border-color .2s,color .2s}
-#photo-label:hover{border-color:var(--navy);color:var(--navy)}
-#photo-file{display:none}
-#photo-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;display:none;border:2px solid var(--border)}
-
-/* Text fallback */
-#typed-form{display:flex;gap:8px;width:100%;max-width:440px}
-#typed{flex:1;font:inherit;font-size:14px;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff}
-#typed:focus{outline:2px solid var(--navy);border-color:transparent}
-#typed-form button{font:inherit;font-size:14px;font-weight:600;padding:11px 18px;border:0;background:var(--navy);color:#fff;border-radius:12px;cursor:pointer;transition:background .2s}
-#typed-form button:hover{background:var(--navy-dk)}
-
-/* Warning */
-#warn{background:#FFF8E1;border:1px solid #FFD600;padding:10px 14px;border-radius:12px;max-width:500px;font-size:13px;text-align:left}
-
-/* Success result */
-#result{background:#fff;border:2px solid var(--green);border-radius:20px;padding:22px 32px;text-align:center;max-width:380px;box-shadow:var(--shadow)}
-#result .ref-label{font-size:13px;color:var(--muted)}
-#result .ref-num{font-size:clamp(34px,9vw,54px);font-weight:700;letter-spacing:5px;color:var(--green);display:block;line-height:1.1;margin:6px 0}
-#result .ref-dept{font-size:13px;color:var(--muted);margin-top:4px}
-
-/* ── LIST TAB ── */
-#list-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-#list-filters select{font:inherit;font-size:13px;padding:7px 12px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;color:#1A2340}
-#sort-btn{font:inherit;font-size:13px;font-weight:600;padding:7px 15px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;color:var(--muted);transition:all .2s}
-#sort-btn.on{background:var(--saffron);border-color:var(--saffron);color:#fff}
-.cards{display:flex;flex-direction:column;gap:12px}
-.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:box-shadow .2s}
-.card:hover{box-shadow:0 4px 20px rgba(27,61,143,.14)}
-.card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
-.cat-icon{font-size:28px;flex-shrink:0;line-height:1;margin-top:2px}
-.card-meta{flex:1;min-width:0}
-.card-meta strong{font-size:15px;display:block}
-.card-id{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px}
-.card-loc{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-loc span{margin-right:8px}
-.card-text{font-size:14px;color:#2A3B6B;margin:6px 0 10px;line-height:1.45}
-.card-photo{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
-.card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.vote-btn{display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;padding:5px 13px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;transition:all .2s;color:var(--muted)}
-.vote-btn:hover{border-color:var(--saffron);color:var(--saffron)}
-.vote-btn.voted{background:#FFF3D6;border-color:var(--saffron);color:#8A5000}
-.dept-badge{font-size:11px;color:#6C47D0;background:#F3EFFF;border-radius:999px;padding:3px 10px;font-weight:600}
-.adv-btn{margin-left:auto;font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted);transition:all .2s}
-.adv-btn:hover{border-color:var(--navy);color:var(--navy)}
-
-/* Status pills */
-.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-.pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
-.submitted{background:#EEF2FF;color:#3B55C5}
-.review   {background:#FFF3D6;color:#8A5000}
-.resolved {background:#ECFDF5;color:var(--green)}
-
-/* ── DASHBOARD TAB ── */
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
-.stat-card{background:#fff;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
-.stat-num{font-size:36px;font-weight:700;color:var(--navy);line-height:1}
-.stat-lbl{font-size:11px;color:var(--muted);margin-top:5px;font-weight:600}
-.chart-card{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
-.chart-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
-.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
-.bar-lbl{width:110px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-.bar-track{flex:1;background:var(--paper);border-radius:999px;height:10px;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:var(--navy);transition:width .7s ease}
-.bar-n{width:28px;text-align:right;color:var(--muted);flex-shrink:0;font-weight:700;font-size:12px}
-
-/* Empty state */
-#no-items{text-align:center;color:var(--muted);padding:48px 20px;font-size:15px}
-
-/* Misc */
-:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#state{font-weight:600;color:var(--muted);min-height:1.5em}
+#said{font-size:clamp(22px,4vw,28px);font-weight:700;line-height:1.35;min-height:3.2em}
+#live{color:var(--muted);font-style:italic;min-height:1.4em}
+#confirm{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--primary);color:var(--on-primary)}
+.btn.alt{background:none;border:2px solid var(--primary);color:var(--ink)}
+#ticket{background:var(--yellow);color:#1B3A2A;border-radius:16px;padding:14px 22px;width:100%}
+#ticket strong{display:block;font-size:clamp(34px,8vw,48px);letter-spacing:3px;font-family:Georgia,serif}
+#ticket small{display:block}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#msg{color:var(--danger);font-weight:600;min-height:1.4em}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-size:14px}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.submitted{background:var(--p-sub-bg);color:var(--p-sub-ink)}.review{background:var(--p-rev-bg);color:var(--p-rev-ink)}.resolved{background:var(--p-res-bg);color:var(--p-res-ink)}
+td .btn{padding:4px 12px;font-size:14px;border-radius:8px}
+#empty{padding:24px;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:480px){
-  nav button{padding:6px 9px;font-size:11px}
-  #yes,#no{padding:11px 24px;font-size:15px}
-  .stat-num{font-size:26px}
-  .stat-lbl{font-size:10px}
-  header{gap:7px}
-  .logo small{display:none}
-}
 </style>
 </head>
 <body data-state="idle">
-
 <header>
-  <div class="logo">
-    <svg width="30" height="30" viewBox="0 0 160 160" aria-hidden="true">
-      <rect x="10" y="10" width="140" height="120" rx="38" fill="rgba(255,255,255,.18)"/>
-      <rect x="34" y="62" width="11" height="34" rx="5.5" fill="#fff"/>
-      <rect x="54" y="46" width="11" height="66" rx="5.5" fill="#fff"/>
-      <rect x="74" y="58" width="11" height="42" rx="5.5" fill="#fff"/>
-      <path d="M96 80 L110 94 L134 62" fill="none" stroke="#FF8C00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div>
-      <b>Nivaran</b>
-      <small>Apni Awaaz, Apna Haq</small>
-    </div>
-  </div>
-  <span id="ai-badge">🤖 Basic</span>
-  <nav role="tablist">
-    <button role="tab" id="tab-talk" aria-selected="true">🎤 Bolein</button>
-    <button role="tab" id="tab-list" aria-selected="false">📋 Shikayatein</button>
-    <button role="tab" id="tab-dash" aria-selected="false">📊 Vivaran</button>
-  </nav>
+<div class="brand">
+<svg width="36" height="36" viewBox="0 0 160 160" aria-hidden="true"><rect x="10" y="10" width="140" height="120" rx="38" fill="#2F5D3A"/><path d="M38 124 L38 152 L74 126 Z" fill="#2F5D3A"/><rect x="34" y="62" width="11" height="34" rx="5.5" fill="#F7F0DC"/><rect x="54" y="46" width="11" height="66" rx="5.5" fill="#F7F0DC"/><rect x="74" y="58" width="11" height="42" rx="5.5" fill="#F7F0DC"/><path d="M96 80 L110 94 L134 62" fill="none" stroke="#FBE9A0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Nivaran
+</div>
+<nav role="tablist">
+<button role="tab" id="tab-file" aria-selected="true" data-i="tabFile"></button>
+<button role="tab" id="tab-track" aria-selected="false" data-i="tabTrack"></button>
+</nav>
+<button class="ctl" id="lang" aria-label="Language"></button>
+<button class="ctl" id="theme" aria-label="Theme"></button>
 </header>
-
 <main>
-
-<!-- ── TAB 1: BOLEIN (Voice) ── -->
-<section id="talk">
-  <div class="mic-wrap">
-    <button id="mic" aria-label="Shikayat bolna shuru karein">
-      <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="2" width="6" height="12" rx="3"/>
-        <path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>
-      </svg>
-    </button>
-    <div class="waves" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-  </div>
-
-  <div id="state-label" aria-live="polite">Mic dabakar apni shikayat bolein</div>
-  <div id="said" aria-live="polite">Paani, bijli, sadak, safai, streetlight…<br>Jo bhi takleef ho, boliye.</div>
-  <div id="heard" aria-live="polite"></div>
-
-  <div id="parse-preview" hidden>
-    <div class="chip" id="chip-cat"></div>
-    <div class="chip" id="chip-loc"></div>
-    <div class="chip" id="chip-dur" hidden></div>
-  </div>
-
-  <div id="confirm" hidden>
-    <button id="yes">✓ Haan</button>
-    <button id="no">✗ Nahi</button>
-  </div>
-
-  <div id="photo-row" hidden>
-    <label id="photo-label" for="photo-file">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      Photo lagayein (optional)
-    </label>
-    <input type="file" id="photo-file" accept="image/*" capture="environment">
-    <img id="photo-thumb" alt="Attached photo">
-  </div>
-
-  <div id="warn" hidden>⚠️ Is browser mein mic support nahi hai. Chrome use karein, ya neeche likhkar shikayat bhejein.</div>
-
-  <form id="typed-form">
-    <input id="typed" type="text" placeholder="Ya yahan likhein apni shikayat" aria-label="Shikayat likhein" autocomplete="off">
-    <button type="submit">Bhejein →</button>
-  </form>
-
-  <div id="result" hidden>
-    <div class="ref-label">✅ Shikayat darj ho gayi!</div>
-    <strong class="ref-num" id="rid"></strong>
-    <div class="ref-dept" id="rdept"></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:8px">Yeh number save kar lein — status track karne ke liye.</div>
-  </div>
+<section id="view-file" class="grid">
+<div class="card voice">
+<button id="mic" aria-label="Microphone"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+<div id="state" aria-live="polite"></div>
+<div id="said" class="display" aria-live="polite"></div>
+<div id="live"></div>
+<div id="confirm" hidden><button class="btn" id="yes" data-i="yes"></button><button class="btn alt" id="no" data-i="no"></button></div>
+<div id="ticket" hidden><small data-i="ticketLbl"></small><strong id="tid"></strong><small id="tnote"></small></div>
+</div>
+<form id="form" class="card" novalidate>
+<label><span data-i="lProblem"></span><select id="f-category"></select></label>
+<label><span data-i="lAddress"></span><input id="f-address" autocomplete="street-address"></label>
+<div class="two">
+<label><span data-i="lWard"></span><input id="f-ward" inputmode="numeric" maxlength="3"></label>
+<label><span data-i="lPin"></span><input id="f-pincode" inputmode="numeric" maxlength="6"></label>
+</div>
+<label><span data-i="lMobile"></span><input id="f-mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label>
+<label><span data-i="lDesc"></span><textarea id="f-desc" rows="3"></textarea></label>
+<div id="msg" role="alert"></div>
+<button class="btn" type="submit" data-i="submit"></button>
+</form>
 </section>
-
-<!-- ── TAB 2: SHIKAYATEIN (List) ── -->
-<section id="list" hidden>
-  <div id="list-filters">
-    <select id="filter-cat" aria-label="Category filter">
-      <option value="">Sabhi samasya</option>
-    </select>
-    <select id="filter-status" aria-label="Status filter">
-      <option value="">Sabhi sthiti</option>
-      <option value="submitted">Darj</option>
-      <option value="review">Jaanch mein</option>
-      <option value="resolved">Hal ho gayi</option>
-    </select>
-    <button id="sort-btn">🔥 Votes se sort karein</button>
-  </div>
-  <div id="cards" class="cards"></div>
-  <div id="no-items" hidden>Koi shikayat nahi mili. Pehli shikayat aap darj karein! 🎤</div>
+<section id="view-track" hidden>
+<input id="search" type="search" data-ph="search" aria-label="Search" inputmode="numeric">
+<div class="table-wrap"><table><thead><tr><th data-i="thTicket"></th><th data-i="thProblem"></th><th data-i="thAddress"></th><th data-i="thTime"></th><th data-i="thStatus"></th><th data-i="thMail"></th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" hidden data-i="empty"></div></div>
 </section>
-
-<!-- ── TAB 3: VIVARAN (Dashboard) ── -->
-<section id="dash" hidden>
-  <div class="stat-row">
-    <div class="stat-card">
-      <div class="stat-num" id="d-total">–</div>
-      <div class="stat-lbl">Kul Shikayatein</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="d-pending" style="color:var(--saffron)">–</div>
-      <div class="stat-lbl">Prateeksha mein</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="d-pct" style="color:var(--green)">–</div>
-      <div class="stat-lbl">Hal ho gayi %</div>
-    </div>
-  </div>
-  <div class="chart-card">
-    <div class="chart-title">📊 Samasya ke prakar</div>
-    <div id="cat-chart"></div>
-  </div>
-  <div class="chart-card">
-    <div class="chart-title">📍 Sabse zyada prabhavit ilake</div>
-    <div id="area-chart"></div>
-  </div>
-</section>
-
 </main>
-
 <script>
-'use strict';
-
-const $ = s => document.querySelector(s);
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const synth = window.speechSynthesis;
+const ABORT = new Error('abort');
+const J = { 'Content-Type': 'application/json' };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const CATS = ['water', 'electricity', 'roads', 'sanitation', 'streetlight'];
 
-// ── Constants ────────────────────────────────────────────────────────────
-const LABEL = {
-  water:'💧 Paani', electricity:'⚡ Bijli', roads:'🛣️ Sadak',
-  sanitation:'🗑️ Safai', streetlight:'💡 Streetlight', parks:'🌳 Park',
-  traffic:'🚦 Traffic', noise:'🔊 Shor', stray:'🐕 Awara Janwar', building:'🏚️ Nirman',
+let lang = store.get('lang') === 'en' ? 'en' : 'hi';
+let runId = 0, running = false, stopListen = null, micDenied = false, state = 'idle', voices = [];
+
+/* ---------- text in two languages ---------- */
+const UI = {
+  hi: { tabFile: 'शिकायत दर्ज करें', tabTrack: 'शिकायतें', lProblem: 'समस्या का प्रकार', lAddress: 'पता / इलाका', lWard: 'वार्ड नंबर', lPin: 'पिनकोड', lMobile: 'मोबाइल नंबर', lDesc: 'समस्या का विवरण', submit: 'शिकायत भेजें', choose: 'चुनें', ticketLbl: 'आपका शिकायत नंबर', yes: 'हाँ, भेजें', no: 'नहीं, बदलें', thTicket: 'नंबर', thProblem: 'समस्या', thAddress: 'पता', thTime: 'समय', thStatus: 'स्थिति', thMail: 'ईमेल', advance: 'आगे बढ़ाएँ (डेमो)', hint: 'माइक दबाकर अपनी शिकायत बोलिए', listening: 'सुन रहा हूँ… बोलना पूरा हो तो माइक दबाएँ', speaking: 'बोल रहा हूँ…', start: 'पानी, बिजली, सड़क, सफ़ाई या स्ट्रीटलाइट की शिकायत बोलिए।', sent: 'भेजी गई', notSent: 'सेट नहीं', empty: 'अभी कोई शिकायत नहीं मिली।', search: 'शिकायत नंबर से खोजें', langBtn: 'EN', themeAria: 'थीम बदलें', micAria: 'माइक', locale: 'hi-IN', status: { submitted: 'दर्ज', review: 'जाँच में', resolved: 'हल हो गई' }, cat: { water: 'पानी', electricity: 'बिजली', roads: 'सड़क', sanitation: 'सफ़ाई', streetlight: 'स्ट्रीटलाइट' } },
+  en: { tabFile: 'File a complaint', tabTrack: 'Complaints', lProblem: 'Type of problem', lAddress: 'Address / area', lWard: 'Ward number', lPin: 'Pincode', lMobile: 'Mobile number', lDesc: 'Describe the problem', submit: 'Send complaint', choose: 'Choose', ticketLbl: 'Your complaint number', yes: 'Yes, send it', no: 'No, change', thTicket: 'Ticket', thProblem: 'Problem', thAddress: 'Address', thTime: 'Time', thStatus: 'Status', thMail: 'Email', advance: 'Advance (demo)', hint: 'Tap the mic and speak your complaint', listening: 'Listening… tap the mic when you are done', speaking: 'Speaking…', start: 'Report a water, electricity, road, sanitation or streetlight problem.', sent: 'Sent', notSent: 'Not set up', empty: 'No complaints found.', search: 'Search by ticket number', langBtn: 'हिं', themeAria: 'Switch theme', micAria: 'Microphone', locale: 'en-IN', status: { submitted: 'Submitted', review: 'Under review', resolved: 'Resolved' }, cat: { water: 'Water', electricity: 'Electricity', roads: 'Roads', sanitation: 'Sanitation', streetlight: 'Streetlight' } },
 };
-const DEPT = {
-  water:'Jal Board', electricity:'Electricity Board', roads:'PWD',
-  sanitation:'Municipal Corp', streetlight:'Electricity Board', parks:'Horticulture',
-  traffic:'Traffic Police', noise:'Police', stray:'Animal Control', building:'Town Planning',
+const digits = (s) => String(s).replace(/\D/g, '').split('').join(' ');
+const spokenId = (id) => digits(id.replace('NIV-', ''));
+const SAY = {
+  hi: {
+    greet: 'नमस्ते! अपनी शिकायत बोलिए।', again: 'आवाज़ साफ़ नहीं आई, कृपया दोबारा बोलिए।', nothing: 'कुछ सुनाई नहीं दिया। माइक दबाकर फिर कोशिश करें।',
+    ask: { category: 'किस चीज़ की शिकायत है? पानी, बिजली, सड़क, सफ़ाई या स्ट्रीटलाइट?', address: 'कौन सा इलाका या मोहल्ला है?', mobile: 'आपका दस अंकों का मोबाइल नंबर बताइए। धीरे-धीरे, पाँच-पाँच अंक करके बोलिए।' },
+    extra: 'वार्ड नंबर और पिनकोड बता दीजिए। पता न हो तो "छोड़ो" बोलिए।',
+    confirm: (c, a, w, p, m) => `${UI.hi.cat[c]} की शिकायत, ${a}${w ? ', वार्ड ' + w : ''}${p ? ', पिनकोड ' + digits(p) : ''}, मोबाइल नंबर ${digits(m)}। क्या यह सही है? हाँ या नहीं बोलिए।`,
+    wrong: 'क्या बदलना है? समस्या, पता या मोबाइल नंबर?', editForm: 'आप फ़ॉर्म में बदलाव करके "शिकायत भेजें" दबा सकते हैं।', unsure: 'पुष्टि नहीं हुई, इसलिए शिकायत नहीं भेजी गई। आप फ़ॉर्म से भेज सकते हैं।',
+    incomplete: 'पूरी जानकारी नहीं मिली। बाकी जानकारी फ़ॉर्म में भर दीजिए।',
+    digitsHeard: (n) => `मुझे ${n} अंक सुनाई दिए, पर दस चाहिए। कृपया पूरा नंबर धीरे-धीरे, पाँच-पाँच अंक करके दोबारा बोलिए।`, digitsBad: 'मोबाइल नंबर 6, 7, 8 या 9 से शुरू होना चाहिए। कृपया दोबारा बोलिए।',
+    done: (id, mail) => `आपकी शिकायत दर्ज हो गई है। आपका शिकायत नंबर है ${spokenId(id)}। ` + (mail === 'sent' ? 'शिकायत विभाग को ईमेल कर दी गई है।' : 'शिकायत सेव हो गई है, पर ईमेल अभी सेट नहीं है।'),
+    mailNote: (m) => (m === 'sent' ? 'ईमेल विभाग को भेज दी गई है।' : 'शिकायत सेव हुई। ईमेल अभी सेट नहीं है।'),
+    status: (id, s) => `आपकी शिकायत ${spokenId(id)} ${{ submitted: 'दर्ज हो चुकी है', review: 'अभी जाँच में है', resolved: 'हल हो चुकी है' }[s]}।`,
+    noComplaint: 'आपने अभी तक कोई शिकायत दर्ज नहीं की है।', notFound: 'यह शिकायत नंबर नहीं मिला।', mic: 'माइक की अनुमति नहीं मिली। ब्राउज़र में माइक चालू करें या फ़ॉर्म भरें।',
+    noSR: 'यह ब्राउज़र आवाज़ पहचान नहीं करता। कृपया Chrome इस्तेमाल करें या फ़ॉर्म भरें।', oops: 'कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।',
+    err: { category: 'समस्या का प्रकार चुनें।', address: 'पता लिखें।', mobile: '10 अंकों का सही मोबाइल नंबर लिखें।', pincode: 'पिनकोड 6 अंकों का होना चाहिए।', desc: 'समस्या का विवरण लिखें।' },
+  },
+  en: {
+    greet: 'Hello! Please tell me your complaint.', again: 'I could not hear you clearly. Please say it again.', nothing: 'I did not hear anything. Tap the mic to try again.',
+    ask: { category: 'What is the problem about? Water, electricity, roads, sanitation or streetlight?', address: 'Which area or locality is it?', mobile: 'Please tell me your ten digit mobile number. Say it slowly, five digits at a time.' },
+    extra: 'Please tell me the ward number and pincode. Say skip if you do not know.',
+    confirm: (c, a, w, p, m) => `${UI.en.cat[c]} complaint at ${a}${w ? ', ward ' + w : ''}${p ? ', pincode ' + digits(p) : ''}, mobile number ${digits(m)}. Is this correct? Say yes or no.`,
+    wrong: 'What should I change? The problem, the address or the mobile number?', editForm: 'You can edit the form and press Send complaint.', unsure: 'I did not get a confirmation, so the complaint was not sent. You can send it from the form.',
+    incomplete: 'I could not get all the details. Please fill in the rest of the form.',
+    digitsHeard: (n) => `I heard ${n} digits but I need ten. Please say the full number again, slowly, five digits at a time.`, digitsBad: 'A mobile number must start with 6, 7, 8 or 9. Please say it again.',
+    done: (id, mail) => `Your complaint is registered. Your complaint number is ${spokenId(id)}. ` + (mail === 'sent' ? 'It has been emailed to the department.' : 'It is saved, but email is not set up yet.'),
+    mailNote: (m) => (m === 'sent' ? 'Emailed to the department.' : 'Saved. Email is not set up yet.'),
+    status: (id, s) => `Your complaint ${spokenId(id)} is ${{ submitted: 'registered', review: 'under review', resolved: 'resolved' }[s]}.`,
+    noComplaint: 'You have not filed any complaint yet.', notFound: 'I could not find that complaint number.', mic: 'Microphone permission was denied. Turn it on in the browser or use the form.',
+    noSR: 'This browser has no speech recognition. Please use Chrome or fill the form.', oops: 'Something went wrong. Please try again.',
+    err: { category: 'Choose the type of problem.', address: 'Enter the address.', mobile: 'Enter a valid 10-digit mobile number.', pincode: 'Pincode must be 6 digits.', desc: 'Describe the problem.' },
+  },
 };
-const STATUS_LABEL   = { submitted:'Darj ho gayi', review:'Jaanch mein', resolved:'Hal ho gayi' };
-const STATUS_SPEECH  = { submitted:'darj ho chuki hai', review:'jaanch mein hai', resolved:'hal ho chuki hai' };
-const YES_W = ['haan','han','ha','yes','sahi','theek','ok','okay','haa','हाँ','हां','सही','ठीक','bilkul','correct','han ji'];
-const NO_W  = ['nahi','nahin','no','galat','nope','mat','chodo','نهيں','नहीं','गलत'];
+const U = () => UI[lang];
+const T = () => SAY[lang];
 
-// ── State ────────────────────────────────────────────────────────────────
-let rec = null, pendingResolve = null, busy = false, sortByVotes = false;
-let pendingPhotoFile = null;
-let activeTab = 'talk';
-
-// Unique voter ID per browser session
-const voterId = (() => {
-  let v = localStorage.getItem('niv_voter');
-  if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('niv_voter', v); }
-  return v;
-})();
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const words   = t => t.toLowerCase().split(/[\s,.।!?]+/);
-const isYes   = t => words(t).some(w => YES_W.includes(w));
-const isNo    = t => words(t).some(w => NO_W.includes(w));
-const isTrack = t => /status|kya hua|क्या हुआ|स्टेटस|track|meri shikayat/i.test(t);
-const digits  = id => id.replace('NIV-', '').split('').join(' ');
-
-// ── Voice helpers ────────────────────────────────────────────────────────
-function setState(s, msg) {
-  document.body.dataset.state = s;
-  if (msg) $('#state-label').textContent = msg;
+/* ---------- screen helpers ---------- */
+function setState(s) { state = s; document.body.dataset.state = s; $('#state').textContent = s === 'listening' ? U().listening : s === 'speaking' ? U().speaking : U().hint; }
+const setBubble = (t) => { $('#said').textContent = t; };
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-i]').forEach((el) => { el.textContent = U()[el.dataset.i]; });
+  $$('[data-ph]').forEach((el) => { el.placeholder = U()[el.dataset.ph]; });
+  $('#lang').textContent = U().langBtn; $('#lang').setAttribute('aria-label', lang === 'hi' ? 'Switch to English' : 'हिंदी में बदलें');
+  $('#theme').setAttribute('aria-label', U().themeAria); $('#mic').setAttribute('aria-label', U().micAria);
+  const cur = $('#f-category').value;
+  $('#f-category').innerHTML = `<option value="">${U().choose}</option>` + CATS.map((c) => `<option value="${c}">${U().cat[c]}</option>`).join('');
+  $('#f-category').value = cur;
+  if (!running) { setState('idle'); setBubble(U().start); }
+  loadList();
+}
+function applyTheme(t) { document.documentElement.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '☀' : '☾'; }
+function showTab(name) {
+  $('#view-file').hidden = name !== 'file'; $('#view-track').hidden = name !== 'track';
+  $('#tab-file').setAttribute('aria-selected', name === 'file'); $('#tab-track').setAttribute('aria-selected', name === 'track');
+  if (name === 'track') loadList();
 }
 
-function say(msg) {
-  setState('speaking', 'Nivaran bol raha hai…');
-  $('#said').textContent = msg;
-  return new Promise(res => {
-    if (!window.speechSynthesis) return setTimeout(res, 1000);
-    speechSynthesis.cancel();
+/* ---------- speaking (browser text-to-speech, best available voice) ---------- */
+const loadVoices = () => { voices = synth ? synth.getVoices() : []; };
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+const voiceScore = (v) => (/google|neural|natural|online/i.test(v.name) ? 3 : 0) + (/microsoft/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+function pickVoice() {
+  const prefs = lang === 'hi' ? ['hi'] : ['en-in', 'en-gb', 'en-us', 'en'];
+  for (const p of prefs) {
+    const found = voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(p));
+    if (found.length) return found.sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+  }
+  return null;
+}
+let stopSpeak = null;
+function sayRaw(msg, my) {
+  if (my !== runId) throw ABORT;
+  setBubble(msg); setState('speaking');
+  return new Promise((res) => {
+    let done = false;
+    const fin = () => { if (!done) { done = true; res(); } };
+    if (!synth) { setTimeout(fin, 1500); return; }
+    synth.cancel();
     const u = new SpeechSynthesisUtterance(msg);
-    u.lang = 'hi-IN'; u.rate = 0.92; u.pitch = 1.05;
-    u.onend = u.onerror = () => res();
-    speechSynthesis.speak(u);
-  });
+    const v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = U().locale;
+    u.rate = 0.95; u.onend = u.onerror = fin; stopSpeak = fin;
+    synth.speak(u);
+    setTimeout(fin, 3000 + msg.length * 120); // safety net: never wait forever
+  }).then(() => { stopSpeak = null; if (my !== runId) throw ABORT; });
 }
 
-function listen() {
-  return new Promise(res => {
-    if (!SR) return res('');
-    rec = new SR();
-    rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 2;
-    let got = '';
-    rec.onresult = e => {
-      got = Array.from(e.results[0]).map(r => r.transcript).join(' ');
-      $('#heard').textContent = `"${got}"`;
+/* ---------- listening: stops 5 seconds after the user stops speaking ---------- */
+function hearRaw(my) {
+  if (my !== runId) throw ABORT;
+  setState('listening'); $('#live').textContent = '';
+  return new Promise((resolve) => {
+    const rec = new SR();
+    rec.lang = U().locale; rec.continuous = true; rec.interimResults = true;
+    let fin = '', interim = '', timer = null, done = false, restarts = 0;
+    const finish = () => { if (done) return; done = true; clearTimeout(timer); try { rec.stop(); } catch {} resolve((fin + ' ' + interim).trim()); };
+    const arm = (ms) => { clearTimeout(timer); timer = setTimeout(finish, ms); };
+    stopListen = finish;
+    rec.onresult = (e) => {
+      interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fin += r[0].transcript + ' '; else interim += r[0].transcript; }
+      $('#live').textContent = '“' + (fin + interim).trim() + '”';
+      arm(5000);
     };
-    rec.onend   = () => res(got);
-    rec.onerror = () => res('');
-    try { rec.start(); } catch { res(''); }
-  });
+    rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micDenied = true; finish(); } else if (e.error === 'network' || e.error === 'audio-capture') finish(); };
+    rec.onend = () => { if (!done) { if (++restarts > 4) return finish(); try { rec.start(); } catch { finish(); } } };
+    arm(8000);
+    try { rec.start(); } catch { finish(); }
+  }).then((t) => { stopListen = null; if (my !== runId) throw ABORT; $('#live').textContent = t ? '“' + t + '”' : ''; return t; });
 }
 
-async function ask() {
-  setState('listening', 'Sun raha hoon…');
-  $('#heard').textContent = '';
-  const t = await Promise.race([
-    listen(),
-    new Promise(r => { pendingResolve = r; }),
-  ]);
-  pendingResolve = null;
-  try { rec && rec.abort(); } catch {}
-  return (t || '').trim();
+/* ---------- form ---------- */
+const f = { category: $('#f-category'), address: $('#f-address'), ward: $('#f-ward'), pincode: $('#f-pincode'), mobile: $('#f-mobile'), desc: $('#f-desc') };
+const valid = {
+  category: () => !!f.category.value,
+  address: () => f.address.value.trim().length >= 3,
+  mobile: () => /^[6-9]\d{9}$/.test(f.mobile.value.trim()),
+};
+const parse = (text, extra) => fetch('/api/parse', { method: 'POST', headers: J, body: JSON.stringify({ text, extra: !!extra }) }).then((r) => r.json());
+async function fillFrom(text, key) {
+  const p = await parse(text, key === 'extra');
+  if (p.category && (!f.category.value || key === 'category')) f.category.value = p.category;
+  for (const k of ['ward', 'address', 'pincode', 'mobile']) if (p[k] && (!f[k].value || key === k)) f[k].value = p[k];
+  if (key === 'address' && !p.address && text.trim().length > 2) f.address.value = text.trim();
+  return p;
 }
-
-const provide = t => pendingResolve && pendingResolve(t);
-
-// ── API calls ────────────────────────────────────────────────────────────
-async function apiParse(text) {
-  const r = await fetch('/api/parse', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
-  return r.json();
+function validate() {
+  if (!valid.category()) return T().err.category;
+  if (!valid.address()) return T().err.address;
+  if (f.pincode.value && !/^[1-9]\d{5}$/.test(f.pincode.value.trim())) return T().err.pincode;
+  if (!valid.mobile()) return T().err.mobile;
+  if (f.desc.value.trim().length < 3) return T().err.desc;
+  return '';
 }
-
-function showPreview(d) {
-  if (!d.category && !d.location) { $('#parse-preview').hidden = true; return; }
-  $('#parse-preview').hidden = false;
-  $('#chip-cat').innerHTML = d.category ? (LABEL[d.category] || d.category) : '❓ Samasya?';
-  $('#chip-loc').innerHTML = d.location ? `📍 ${esc(d.location)}` : '📍 Jagah?';
-  if (d.duration) { $('#chip-dur').hidden = false; $('#chip-dur').innerHTML = `🕐 ${esc(d.duration)} se`; }
-  else { $('#chip-dur').hidden = true; }
+async function submitComplaint() {
+  const err = validate();
+  $('#msg').textContent = err;
+  if (err) return null;
+  const body = { category: f.category.value, address: f.address.value, ward: f.ward.value, pincode: f.pincode.value, mobile: f.mobile.value, description: f.desc.value };
+  const r = await fetch('/api/complaints', { method: 'POST', headers: J, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) { $('#msg').textContent = data.error || T().oops; return null; }
+  store.set('lastId', data.id);
+  $('#tid').textContent = data.id; $('#tnote').textContent = T().mailNote(data.emailStatus); $('#ticket').hidden = false;
+  Object.values(f).forEach((el) => { el.value = ''; });
+  loadList();
+  return data;
 }
+f.desc.addEventListener('change', async () => { if (f.desc.value.trim().length > 3) { try { await fillFrom(f.desc.value, null); } catch {} } });
 
-// ── Core conversation flow ───────────────────────────────────────────────
-async function converse(retry = false) {
-  $('#result').hidden = true;
-  $('#parse-preview').hidden = true;
-  pendingPhotoFile = null;
-  $('#photo-thumb').style.display = 'none';
+/* ---------- the conversation ---------- */
+const isYes = (t) => t.toLowerCase().split(/[\s,.।!?]+/).some((w) => ['haan', 'han', 'ha', 'yes', 'yeah', 'yep', 'sahi', 'theek', 'thik', 'ok', 'okay', 'bilkul', 'correct', 'right', 'हाँ', 'हां', 'हा', 'सही', 'ठीक', 'जी', 'बिल्कुल'].includes(w));
+const isNo = (t) => t.toLowerCase().split(/[\s,.।!?]+/).some((w) => ['nahi', 'nahin', 'no', 'nope', 'galat', 'wrong', 'नहीं', 'नही', 'गलत'].includes(w));
+const isSkip = (t) => /skip|chhod|chod|pata nahi|don'?t know|छोड़|छोड|स्किप|पता नहीं/i.test(t);
+const isStatus = (t) => /status|kya hua|my complaint|meri shikayat ka|क्या हुआ|स्थिति|स्टेटस|मेरी शिकायत का/i.test(t);
+const whichField = (t) => /mobile|phone|number|फोन|मोबाइल|नंबर/i.test(t) ? 'mobile' : /address|area|pata|jagah|ilaka|पता|इलाका|जगह|मोहल्ला|एरिया/i.test(t) ? 'address' : /problem|samasya|complaint|category|समस्या|शिकायत/i.test(t) ? 'category' : null;
 
-  await say(retry
-    ? 'Theek hai, dobara batayein apni shikayat.'
-    : 'Namaste! Apni shikayat boliye — paani, bijli, sadak, safai, ya kuch aur bhi.'
-  );
+async function converse(my) {
+  const say = (m) => sayRaw(m, my);
+  const hear = () => hearRaw(my);
+  const g = (v) => { if (my !== runId) throw ABORT; return v; };
+  $('#ticket').hidden = true;
+  await say(T().greet);
+  let t = await hear();
+  if (!t && micDenied) return say(T().mic);
+  if (!t) { await say(T().again); t = await hear(); }
+  if (!t) return say(T().nothing);
+  if (isStatus(t)) return statusFlow(say, g, t);
 
-  let t = await ask();
-  if (!t) { await say('Awaaz saaf nahi aayi. Dobara boliye.'); t = await ask(); }
-  if (!t) return say('Kuch sunai nahi diya. Neeche text mein likh sakte hain, ya dobara koshish karein.');
-  if (isTrack(t)) return trackFlow();
-
-  setState('processing', 'Samajh raha hoon…');
-  const d = { text: t, ...(await apiParse(t)) };
-  showPreview(d);
-
-  // Fill in missing fields with follow-up questions (max 3 attempts)
-  for (let i = 0; i < 3 && (!d.category || !d.location); i++) {
-    const needCat = !d.category;
-    await say(needCat
-      ? 'Kis cheez ki samasya hai? Paani, bijli, sadak, safai, ya kuch aur?'
-      : 'Kaunse area ya mohalle mein yeh samasya hai?'
-    );
-    const a = await ask();
-    if (!a) continue;
-    setState('processing', 'Samajh raha hoon…');
-    const p = await apiParse(a);
-    if (needCat && p.category) d.category = p.category;
-    if (!d.location) d.location = p.location || (needCat ? null : a);
-    if (!d.duration && p.duration) d.duration = p.duration;
-    d.text += ' ' + a;
-    showPreview(d);
+  f.desc.value = t;
+  g(await fillFrom(t, null));
+  async function collect() {
+    for (const k of ['category', 'address', 'mobile']) {
+      let note = '';
+      for (let i = 0; i < (k === 'mobile' ? 3 : 2) && !valid[k](); i++) {
+        await say(note || T().ask[k]);
+        const a = await hear();
+        if (!a) continue;
+        const p = g(await fillFrom(a, k));
+        if (k === 'mobile' && !valid.mobile()) note = !p.digits ? '' : p.digits.length === 10 ? T().digitsBad : T().digitsHeard(p.digits.length);
+      }
+    }
+    return Object.values(valid).every((v) => v());
   }
-
-  if (!d.category || !d.location) {
-    return say('Poori jaankari nahi mili. Neeche text mein likh kar bhejein ya dobara koshish karein.');
-  }
-
-  // Confirm loop
-  for (let tries = 0; tries < 2; tries++) {
+  if (!(await collect())) return say(T().incomplete);
+  for (let round = 0; round < 3; round++) {
     $('#confirm').hidden = false;
-    $('#photo-row').hidden = false;
-    await say(`${LABEL[d.category]} ki shikayat, ${d.location}${d.duration ? ', ' + d.duration + ' se' : ''}. Kya yeh sahi hai? Haan ya nahi boliye.`);
-    const a = await ask();
-    if (isYes(a)) { $('#confirm').hidden = true; $('#photo-row').hidden = true; return fileComplaint(d); }
-    if (isNo(a))  { $('#confirm').hidden = true; $('#photo-row').hidden = true; return converse(true); }
+    await say(T().confirm(f.category.value, f.address.value.trim(), f.ward.value.trim(), f.pincode.value.trim(), f.mobile.value.trim()));
+    const a = await hear();
+    if (isYes(a) && !isNo(a)) { $('#confirm').hidden = true; return finishSubmit(say, g); }
+    if (isNo(a)) {
+      await say(T().wrong);
+      const key = whichField(await hear());
+      if (!key) return say(T().editForm);
+      f[key].value = '';
+      if (!(await collect())) return say(T().incomplete);
+    }
   }
-  $('#confirm').hidden = true; $('#photo-row').hidden = true;
-  return say('Confirm nahi hua. Dobara koshish karein.');
+  return say(T().unsure);
 }
-
-async function fileComplaint(d) {
-  const fd = new FormData();
-  fd.append('category', d.category);
-  fd.append('location', d.location);
-  if (d.duration) fd.append('duration', d.duration);
-  if (d.summary)  fd.append('summary', d.summary);
-  fd.append('text', d.text);
-  if (pendingPhotoFile) fd.append('photo', pendingPhotoFile);
-
-  const r = await fetch('/api/complaints', { method: 'POST', body: fd });
-  if (!r.ok) return say('Shikayat save nahi ho saki. Dobara koshish karein.');
-  const c = await r.json();
-  try { localStorage.setItem('niv_lastId', c.id); } catch {}
-
-  $('#rid').textContent = c.id;
-  $('#rdept').textContent = `📋 Bheja gaya: ${DEPT[c.category] || 'Concerned Dept.'}`;
-  $('#result').hidden = false;
-  pendingPhotoFile = null;
-  if (activeTab === 'list') loadList();
-  return say(`Aapki shikayat darj ho gayi. Reference number hai ${digits(c.id)}. Hum jald karyavahi karenge.`);
+async function finishSubmit(say, g) {
+  const c = g(await submitComplaint());
+  if (!c) return say(T().editForm);
+  return say(T().done(c.id, c.emailStatus));
 }
-
-async function trackFlow() {
-  let id; try { id = localStorage.getItem('niv_lastId'); } catch {}
-  if (!id) return say('Is device se abhi tak koi shikayat darj nahi hui hai.');
-  const r = await fetch('/api/complaints/' + id);
-  if (!r.ok) return say('Yeh shikayat nahi mili.');
+async function statusFlow(say, g, text) {
+  const m = text.replace(/[०-९]/g, (x) => '०१२३४५६७८९'.indexOf(x)).match(/\d{4}/);
+  const id = m ? 'NIV-' + m[0] : store.get('lastId');
+  if (!id) return say(T().noComplaint);
+  const r = g(await fetch('/api/complaints/' + id));
+  if (!r.ok) return say(T().notFound);
   const c = await r.json();
-  return say(`Aapki shikayat ${digits(c.id)} abhi ${STATUS_SPEECH[c.status] || c.status}.`);
+  return say(T().status(c.id, c.status));
 }
 
 async function run() {
-  if (busy) return;
-  busy = true; $('#mic').disabled = true;
-  try { await converse(); }
-  catch (e) { console.error(e); await say('Kuch gadbad ho gayi. Dobara koshish karein.'); }
-  busy = false; $('#mic').disabled = false;
-  $('#confirm').hidden = true; $('#photo-row').hidden = true;
-  $('#parse-preview').hidden = true;
-  setState('idle', 'Mic dabakar apni shikayat bolein');
+  if (running) return;
+  if (!SR) { setBubble(T().noSR); return; }
+  running = true; micDenied = false;
+  const my = ++runId;
+  try { await converse(my); }
+  catch (e) { if (e !== ABORT) { console.error(e); try { await sayRaw(T().oops, runId); } catch {} } }
+  finally { if (my === runId) { running = false; setState('idle'); $('#confirm').hidden = true; } }
 }
+function cancelVoice() { runId++; running = false; if (stopListen) stopListen(); if (synth) synth.cancel(); setState('idle'); $('#confirm').hidden = true; }
 
-// ── List Tab ─────────────────────────────────────────────────────────────
+/* ---------- tracking list ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 async function loadList() {
-  const cat  = $('#filter-cat').value;
-  const st   = $('#filter-status').value;
-  const sort = sortByVotes ? 'votes' : '';
-  const params = new URLSearchParams();
-  if (cat)  params.set('category', cat);
-  if (st)   params.set('status', st);
-  if (sort) params.set('sort', sort);
-  const list = await fetch('/api/complaints?' + params).then(r => r.json()).catch(() => []);
-  const voted = JSON.parse(localStorage.getItem('niv_voted') || '{}');
-
-  if (!list.length) {
-    $('#cards').innerHTML = '';
-    $('#no-items').hidden = false;
-    return;
-  }
-  $('#no-items').hidden = true;
-
-  $('#cards').innerHTML = list.map(c => {
-    const icon = (LABEL[c.category] || '📌 ').split(' ')[0];
-    const hasVoted = voted[c.id];
-    return `
-<div class="card">
-  <div class="card-top">
-    <div class="cat-icon">${icon}</div>
-    <div class="card-meta">
-      <strong>${esc(LABEL[c.category] || c.category)}</strong>
-      <div class="card-id">${esc(c.id)}</div>
-      <div class="card-loc">
-        <span>📍 ${esc(c.location)}</span>
-        ${c.duration ? `<span>🕐 ${esc(c.duration)} se</span>` : ''}
-      </div>
-    </div>
-    <span class="pill ${esc(c.status)}">${STATUS_LABEL[c.status] || esc(c.status)}</span>
-  </div>
-  ${(c.summary || c.text) ? `<div class="card-text">${esc((c.summary || c.text).slice(0, 120))}${(c.summary || c.text).length > 120 ? '…' : ''}</div>` : ''}
-  ${c.photo ? `<img class="card-photo" src="${esc(c.photo)}" alt="Shikayat ki photo" loading="lazy">` : ''}
-  <div class="card-actions">
-    <button class="vote-btn ${hasVoted ? 'voted' : ''}" data-vote="${esc(c.id)}" title="${hasVoted ? 'Aapne vote kar diya hai' : 'Mujhe bhi yeh samasya hai'}">
-      🔥 ${c.votes || 0} prabhavit
-    </button>
-    <span class="dept-badge">${esc(DEPT[c.category] || '')}</span>
-    ${c.status !== 'resolved' ? `<button class="adv-btn" data-adv="${esc(c.id)}">Aage badhayein →</button>` : ''}
-  </div>
-</div>`;
-  }).join('');
+  let list = [];
+  try { list = await fetch('/api/complaints').then((r) => r.json()); } catch { return; }
+  const q = $('#search').value.replace(/\D/g, '');
+  if (q) list = list.filter((c) => c.id.includes(q));
+  $('#empty').hidden = list.length > 0;
+  $('#rows').innerHTML = list.map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(U().cat[c.category])}</td><td>${esc(c.address)}</td><td>${esc(new Date(c.createdAt).toLocaleString(U().locale, { dateStyle: 'medium', timeStyle: 'short' }))}</td><td><span class="pill ${esc(c.status)}">${esc(U().status[c.status])}</span></td><td>${c.emailStatus === 'sent' ? U().sent : U().notSent}</td><td>${c.status === 'resolved' ? '' : `<button class="btn" data-id="${esc(c.id)}">${U().advance}</button>`}</td></tr>`).join('');
 }
 
-// ── Dashboard ─────────────────────────────────────────────────────────────
-async function loadDash() {
-  const data = await fetch('/api/analytics').then(r => r.json()).catch(() => null);
-  if (!data) return;
-
-  $('#d-total').textContent   = data.total;
-  $('#d-pending').textContent = (data.byStatus.submitted || 0) + (data.byStatus.review || 0);
-  $('#d-pct').textContent     = data.resolutionRate + '%';
-
-  // Category bar chart
-  const cats = Object.entries(data.byCategory).sort((a, b) => b[1] - a[1]);
-  const maxC = cats[0]?.[1] || 1;
-  $('#cat-chart').innerHTML = cats.length
-    ? cats.map(([cat, n]) => `
-      <div class="bar-row">
-        <div class="bar-lbl">${esc(LABEL[cat] || cat)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxC*100).toFixed(1)}%"></div></div>
-        <div class="bar-n">${n}</div>
-      </div>`).join('')
-    : '<div style="color:var(--muted);font-size:14px">Koi data nahi</div>';
-
-  // Area bar chart
-  const maxA = data.topAreas[0]?.[1] || 1;
-  $('#area-chart').innerHTML = data.topAreas.length
-    ? data.topAreas.map(([area, n]) => `
-      <div class="bar-row">
-        <div class="bar-lbl">${esc(area)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxA*100).toFixed(1)}%;background:var(--saffron)"></div></div>
-        <div class="bar-n">${n}</div>
-      </div>`).join('')
-    : '<div style="color:var(--muted);font-size:14px">Koi data nahi</div>';
-}
-
-// ── Tab switching ─────────────────────────────────────────────────────────
-function showTab(name) {
-  activeTab = name;
-  ['talk', 'list', 'dash'].forEach(t => {
-    const section = $(`#${t}`);
-    if (section) section.hidden = (t !== name);
-    const btn = $(`#tab-${t}`);
-    if (btn) btn.setAttribute('aria-selected', t === name ? 'true' : 'false');
-  });
-  if (name === 'list') loadList();
-  if (name === 'dash') loadDash();
-}
-
-// ── Initialise ────────────────────────────────────────────────────────────
-async function init() {
-  // Fetch server status
-  const status = await fetch('/api/status').then(r => r.json()).catch(() => ({ ai: false, categories: [] }));
-
-  // Update AI badge
-  const badge = $('#ai-badge');
-  if (status.ai) {
-    badge.textContent = '🤖 Gemini AI';
-    badge.classList.add('on');
-  } else {
-    badge.title = status.aiKeyHint || 'Basic rule-based parser';
-  }
-
-  // Populate category filter
-  const catSel = $('#filter-cat');
-  (status.categories || []).forEach(({ id, label, emoji }) => {
-    const o = document.createElement('option');
-    o.value = id; o.textContent = `${emoji} ${label}`;
-    catSel.appendChild(o);
-  });
-}
-
-// ── Event listeners ───────────────────────────────────────────────────────
-$('#mic').onclick   = run;
-$('#yes').onclick   = () => provide('haan');
-$('#no').onclick    = () => provide('nahi');
-
-$('#typed-form').onsubmit = e => {
-  e.preventDefault();
-  const v = $('#typed').value.trim();
-  if (!v) return;
-  if (pendingResolve) {
-    // Feed text into active voice session
-    provide(v); $('#typed').value = '';
-  } else if (!busy) {
-    // Direct text submit — parse and file without voice loop
-    busy = true; $('#mic').disabled = true;
-    apiParse(v).then(async d => {
-      d.text = v;
-      if (d.category && d.location) {
-        await fileComplaint(d);
-      } else {
-        await say('Category aur jagah dono zaroori hai. Puri shikayat likhein, jaise: "Rajendra Nagar mein 3 din se paani nahi aa raha".');
-      }
-    }).catch(() => say('Kuch gadbad ho gayi.')).finally(() => {
-      busy = false; $('#mic').disabled = false;
-      setState('idle', 'Mic dabakar apni shikayat bolein');
-    });
-    $('#typed').value = '';
-  }
-};
-
-$('#photo-file').onchange = e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  pendingPhotoFile = file;
-  const thumb = $('#photo-thumb');
-  thumb.src = URL.createObjectURL(file);
-  thumb.style.display = 'block';
-};
-
-$('#tab-talk').onclick = () => showTab('talk');
-$('#tab-list').onclick = () => showTab('list');
-$('#tab-dash').onclick = () => showTab('dash');
-
-$('#filter-cat').onchange    = loadList;
-$('#filter-status').onchange = loadList;
-$('#sort-btn').onclick = function() {
-  sortByVotes = !sortByVotes;
-  this.classList.toggle('on', sortByVotes);
-  loadList();
-};
-
-// Delegate vote and advance button clicks
-$('#cards').onclick = async e => {
-  // Vote button
-  const voteId = e.target.closest('[data-vote]')?.dataset.vote;
-  if (voteId) {
-    const voted = JSON.parse(localStorage.getItem('niv_voted') || '{}');
-    if (voted[voteId]) return; // already voted
-    const r = await fetch(`/api/complaints/${voteId}/vote`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ voterId }),
-    });
-    if (r.ok) {
-      voted[voteId] = true;
-      localStorage.setItem('niv_voted', JSON.stringify(voted));
-      loadList();
-    }
-    return;
-  }
-  // Advance button
-  const advId = e.target.closest('[data-adv]')?.dataset.adv;
-  if (advId) {
-    await fetch(`/api/complaints/${advId}/advance`, { method: 'POST' });
-    loadList();
-  }
-};
-
-if (!SR) $('#warn').hidden = false;
-
-// Auto-refresh list in background
-setInterval(() => { if (activeTab === 'list') loadList(); }, 10000);
-
-init();
+/* ---------- wiring ---------- */
+$('#mic').onclick = () => { if (!running) run(); else if (state === 'listening' && stopListen) stopListen(); else if (state === 'speaking' && synth) synth.cancel(); };
+$('#yes').onclick = () => { cancelVoice(); const my = runId; submitComplaint().then((c) => { if (c) sayRaw(T().done(c.id, c.emailStatus), my).catch(() => {}); }); };
+$('#no').onclick = () => { cancelVoice(); $('#msg').textContent = T().editForm; f.address.focus(); };
+$('#form').onsubmit = async (e) => { e.preventDefault(); cancelVoice(); const my = runId; const c = await submitComplaint(); if (c) sayRaw(T().done(c.id, c.emailStatus), my).catch(() => {}); };
+$('#lang').onclick = () => { cancelVoice(); lang = lang === 'hi' ? 'en' : 'hi'; store.set('lang', lang); applyLang(); };
+$('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); };
+$('#tab-file').onclick = () => showTab('file');
+$('#tab-track').onclick = () => showTab('track');
+$('#search').oninput = loadList;
+$('#rows').onclick = async (e) => { const id = e.target.dataset?.id; if (id) { await fetch(`/api/complaints/${id}/advance`, { method: 'POST' }); loadList(); } };
+setInterval(() => { if (!$('#view-track').hidden) loadList(); }, 5000);
+applyTheme(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+applyLang();
 </script>
 </body>
 </html>
